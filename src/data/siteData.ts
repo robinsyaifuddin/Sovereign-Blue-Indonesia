@@ -217,6 +217,15 @@ export const STRATEGIC_SOLUTIONS = [
       "Peningkatan keterampilan generasi muda di bidang teknologi hijau.",
       "Kolaborasi riset dan inovasi untuk mendukung transisi energi bersih."
     ]
+  },
+  {
+    title: "Konservasi, Pendidikan & Pariwisata",
+    desc: "Menyatukan konservasi ekosistem berbasis sains, pendidikan keberlanjutan, dan pariwisata regeneratif berbasis budaya.",
+    points: [
+      "Restorasi dan pemantauan keanekaragaman hayati berbasis sains.",
+      "Pendidikan lingkungan, teknologi, dan talenta masa depan.",
+      "Pengembangan pariwisata regeneratif yang memberdayakan komunitas."
+    ]
   }
 ];
 

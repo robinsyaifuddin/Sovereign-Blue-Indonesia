@@ -144,9 +144,9 @@ export const GalleryPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-12 gap-3 sm:gap-4">
-            {/* Row 1: Frame 1 (Wide 8/12) & Frame 2 (Normal 4/12) */}
-            <div className="col-span-12 md:col-span-8">
+          <div className="grid grid-cols-12 gap-2 sm:gap-4">
+            {/* Row 1: Frame 1 (Mobile: 4/12, Desktop: Wide 8/12) & Frame 2 (4/12) */}
+            <div className="col-span-4 md:col-span-8">
               {(() => {
                 const item = top5Items[0];
                 return (
@@ -157,7 +157,7 @@ export const GalleryPage: React.FC = () => {
                         if (idx !== -1) setActiveIndex(idx);
                       }
                     }}
-                    className={`group relative aspect-[16/10] rounded-2xl overflow-hidden bg-stone-100 border border-slate-200/80 shadow-xs ${item ? 'cursor-pointer hover:shadow-md' : 'flex flex-col items-center justify-center text-slate-300'}`}
+                    className={`group relative aspect-square md:aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-stone-100 border border-slate-200/80 shadow-xs ${item ? 'cursor-pointer hover:shadow-md' : 'flex flex-col items-center justify-center text-slate-300'}`}
                   >
                     {item ? (
                       <>
@@ -187,7 +187,7 @@ export const GalleryPage: React.FC = () => {
               })()}
             </div>
 
-            <div className="col-span-12 md:col-span-4">
+            <div className="col-span-4 md:col-span-4">
               {(() => {
                 const item = top5Items[1];
                 return (
@@ -234,7 +234,7 @@ export const GalleryPage: React.FC = () => {
               return (
                 <div 
                   key={fIdx}
-                  className="col-span-12 sm:col-span-4"
+                  className={fIdx === 1 ? "col-span-8 md:col-span-4" : "col-span-4 md:col-span-4"}
                 >
                   <div
                     onClick={() => {
@@ -289,16 +289,22 @@ export const GalleryPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Grid 4 Frame Gambar */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {currentRemainingPageItems.map((item) => (
+            {/* Grid 4 Frame Gambar (Mobile: Bento 3-Kolom) */}
+            <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+              {currentRemainingPageItems.map((item, idx) => {
+                const isWideMobile = idx % 5 === 3;
+                return (
                 <div
                   key={item.id}
                   onClick={() => {
-                    const idx = GALLERY_ITEMS.findIndex(g => g.id === item.id);
-                    if (idx !== -1) setActiveIndex(idx);
+                    const idxItem = GALLERY_ITEMS.findIndex(g => g.id === item.id);
+                    if (idxItem !== -1) setActiveIndex(idxItem);
                   }}
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100 border border-slate-200/80 shadow-xs cursor-pointer hover:shadow-md transition-all duration-300"
+                  className={`group relative rounded-xl sm:rounded-2xl overflow-hidden bg-stone-100 border border-slate-200/80 shadow-xs cursor-pointer hover:shadow-md transition-all duration-300 ${
+                    isWideMobile
+                      ? 'col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/3]'
+                      : 'col-span-1 aspect-square sm:aspect-[4/3]'
+                  }`}
                 >
                   <img 
                     src={getImageUrl(item.image)} 
@@ -314,11 +320,12 @@ export const GalleryPage: React.FC = () => {
                       <ZoomIn className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-                    <p className="text-xs font-bold text-white truncate drop-shadow-sm">{item.title}</p>
+                  <div className="absolute bottom-0 inset-x-0 p-2 sm:p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+                    <p className="text-[10px] sm:text-xs font-bold text-white truncate drop-shadow-sm">{item.title}</p>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Garis Pembatas dan Tombol Prev / Next ala Gambar 4 */}

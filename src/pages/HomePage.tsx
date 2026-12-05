@@ -368,29 +368,32 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-5 flex justify-center lg:justify-end lg:pr-4">
             <div className="grid grid-cols-12 gap-2.5 w-full max-w-[350px] sm:max-w-[380px] h-[290px] sm:h-[320px]">
               {/* Frame Utama Kiri */}
-              <div className="col-span-7 h-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
+              <div className="relative col-span-7 h-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                 <img
                   src="/hero/hero1.png"
                   alt="Sovereign Blue Foundation Indonesia"
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#03203c]/75 via-[#07325b]/25 to-transparent pointer-events-none" />
               </div>
 
               {/* Kolom Kanan: 2 Frame Bertumpuk */}
               <div className="col-span-5 h-full grid grid-rows-2 gap-3">
-                <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                   <img
                     src="/hero/hero2.png"
                     alt="AI & Inovasi Digital Sovereign Blue Foundation"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#03203c]/75 via-[#07325b]/25 to-transparent pointer-events-none" />
                 </div>
-                <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                   <img
                     src="/hero/hero5.png"
                     alt="Konservasi, Pendidikan & Pariwisata Berkelanjutan"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#03203c]/75 via-[#07325b]/25 to-transparent pointer-events-none" />
                 </div>
               </div>
             </div>
@@ -405,7 +408,7 @@ export const HomePage: React.FC = () => {
               <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.18]">
+            <h2 className="text-xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.2] sm:leading-[1.18]">
               Menghubungkan Sains, Teknologi &amp; <span className="text-sky-800">Keberlanjutan Menuju 2045</span>
             </h2>
 
@@ -503,9 +506,6 @@ export const HomePage: React.FC = () => {
                           <span className="text-xl font-bold text-white">
                             {prog.number}.
                           </span>
-                          <span className="text-[11px] tracking-wider uppercase text-white font-normal">
-                            {prog.category}
-                          </span>
                           {/* Button di samping kanan Program Inti */}
                           <Link
                             to={prog.link}
@@ -583,9 +583,6 @@ export const HomePage: React.FC = () => {
 
                       {/* Teks Vertikal Reguler Selaras */}
                       <div className="[writing-mode:vertical-rl] rotate-180 flex items-center gap-2.5 transition-colors">
-                        <span className="text-[10px] uppercase tracking-widest text-white/80 group-hover/card:text-white/90 font-normal">
-                          {prog.category}
-                        </span>
                         <span className="text-xs font-semibold text-white tracking-wide whitespace-nowrap">
                           {prog.title}
                         </span>
@@ -625,11 +622,8 @@ export const HomePage: React.FC = () => {
                     <div className="relative z-10 p-5 sm:p-6 space-y-4">
                       <div className={`flex items-center justify-between border-b pb-3 ${isSelected ? 'border-white/20' : 'border-slate-100 group-hover/mcard:border-white/20'}`}>
                       <div className="flex items-center gap-2.5">
-                        <span className={`text-lg font-bold ${isSelected ? 'text-white' : 'text-slate-400 group-hover/mcard:text-white'}`}>
+                        <span className={`text-lg font-bold ${isSelected ? 'text-white' : 'text-slate-900 group-hover/mcard:text-white'}`}>
                           {prog.number}.
-                        </span>
-                        <span className={`text-[11px] font-normal uppercase tracking-wider ${isSelected ? 'text-white' : 'text-slate-500 group-hover/mcard:text-white/80'}`}>
-                          {prog.category}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -638,7 +632,7 @@ export const HomePage: React.FC = () => {
                             Klik kartu
                           </span>
                         )}
-                        <IconComp className={`w-4 h-4 stroke-[1.75] ${isSelected ? 'text-white' : 'text-slate-500 group-hover/mcard:text-white'}`} />
+                        <IconComp className={`w-4 h-4 stroke-[1.75] ${isSelected ? 'text-white' : 'text-slate-900 group-hover/mcard:text-white'}`} />
                       </div>
                     </div>
 
@@ -646,9 +640,11 @@ export const HomePage: React.FC = () => {
                       <h3 className={`text-lg font-bold tracking-tight ${isSelected ? 'text-white' : 'text-slate-900 group-hover/mcard:text-white'}`}>
                         {prog.title}
                       </h3>
-                      <p className={`text-xs mt-1 leading-relaxed font-normal ${isSelected ? 'text-white' : 'text-slate-600 group-hover/mcard:text-white/90'}`}>
-                        {prog.desc}
-                      </p>
+                      {isSelected && (
+                        <p className="text-xs mt-1 leading-relaxed font-normal text-white">
+                          {prog.desc}
+                        </p>
+                      )}
                     </div>
 
                     {/* Extended Details when expanded */}
@@ -701,21 +697,22 @@ export const HomePage: React.FC = () => {
                 <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Pendekatan Strategis The SBF
+                Pendekatan Strategis
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Setiap inisiatif dirancang berbasis bukti dan melibatkan masyarakat lokal sebagai subjek pembangunan.
-              </p>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {STRATEGIC_APPROACHES.map((item, idx) => (
-                <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2 hover:border-sky-600/40 transition-colors">
-                  <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">0{idx + 1}</span>
-                  <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
+            <div className="lg:col-span-8 relative w-full overflow-hidden bg-transparent [mask-image:linear-gradient(to_right,transparent,white_6%,white_94%,transparent)]">
+              <div className="flex w-max animate-marquee-rtl items-start py-2">
+                {[...STRATEGIC_APPROACHES, ...STRATEGIC_APPROACHES, ...STRATEGIC_APPROACHES, ...STRATEGIC_APPROACHES].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="w-64 sm:w-72 shrink-0 px-5 border-l border-slate-200/80 bg-transparent space-y-1"
+                  >
+                    <h3 className="text-xs sm:text-sm font-extrabold text-slate-900">{item.title}</h3>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

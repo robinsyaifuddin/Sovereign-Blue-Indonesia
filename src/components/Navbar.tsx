@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
                     : 'text-slate-900 group-hover:text-blue-950'
                 }`}
               >
-                Sovereign Blue Indonesia
+                THE SBF
               </span>
             </div>
           </Link>

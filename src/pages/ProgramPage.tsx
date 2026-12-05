@@ -30,7 +30,7 @@ export const ProgramPage: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-sky-600" />
                 <span>Pilar Utama I</span>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300">-</span>
                 <span className="text-slate-700 font-semibold">AI &amp; Digital Innovation</span>
               </div>
 
@@ -45,8 +45,7 @@ export const ProgramPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     AI for Public Good
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -54,8 +53,7 @@ export const ProgramPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Responsible AI
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -94,7 +92,7 @@ export const ProgramPage: React.FC = () => {
                   alt="Artificial Intelligence & Digital Innovation"
                   className="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-sky-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-bold tracking-wider uppercase text-sky-300">AI &amp; Inovasi Digital</p>
                     <p className="text-xs font-medium text-slate-200">AI for Public Good &amp; Academy</p>
@@ -120,7 +118,7 @@ export const ProgramPage: React.FC = () => {
                   alt="Food Security & Sustainable Agriculture"
                   className="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-sky-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-bold tracking-wider uppercase text-sky-300">Ketahanan Pangan</p>
                     <p className="text-xs font-medium text-slate-200">Smart Farming &amp; Food Innovation</p>
@@ -134,7 +132,7 @@ export const ProgramPage: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
                 <Sprout className="w-4 h-4 text-sky-600" />
                 <span>Pilar Utama II</span>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300">-</span>
                 <span className="text-slate-700 font-semibold">Food Security</span>
               </div>
 
@@ -149,8 +147,7 @@ export const ProgramPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <Cpu className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Smart Farming
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -158,8 +155,7 @@ export const ProgramPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <Sprout className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Food Innovation
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -204,7 +200,7 @@ export const ProgramPage: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-sky-600" />
                 <span>Pilar Utama III</span>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300">-</span>
                 <span className="text-slate-700 font-semibold">Green Energy</span>
               </div>
 
@@ -219,8 +215,7 @@ export const ProgramPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <Sun className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Renewable Energy
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -228,8 +223,7 @@ export const ProgramPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Smart Energy &amp; Green Skills
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -268,7 +262,7 @@ export const ProgramPage: React.FC = () => {
                   alt="Green Energy & Climate Solutions"
                   className="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-sky-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-bold tracking-wider uppercase text-sky-300">Energi Hijau</p>
                     <p className="text-xs font-medium text-slate-200">Renewable, Smart &amp; Green Skills</p>
@@ -294,7 +288,7 @@ export const ProgramPage: React.FC = () => {
                   alt="Conservation, Education & Sustainable Tourism"
                   className="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-sky-950/40 to-transparent p-6 flex items-end justify-between text-white pointer-events-none">
                   <div className="space-y-0.5">
                     <p className="text-[11px] font-bold tracking-wider uppercase text-sky-300">Konservasi &amp; Wisata</p>
                     <p className="text-xs font-medium text-slate-200">Biodiversity, Education &amp; Tourism</p>
@@ -308,7 +302,7 @@ export const ProgramPage: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
                 <Compass className="w-4 h-4 text-sky-600" />
                 <span>Pilar Utama IV</span>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300">-</span>
                 <span className="text-slate-700 font-semibold">Conservation, Education &amp; Tourism</span>
               </div>
 
@@ -323,8 +317,7 @@ export const ProgramPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <TreePine className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Biodiversity Conservation
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -332,8 +325,7 @@ export const ProgramPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
-                    <GraduationCap className="w-3.5 h-3.5 text-sky-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
                     Future Education &amp; Regenerative Tourism
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -381,12 +373,12 @@ export const ProgramPage: React.FC = () => {
                 Mari Berkolaborasi Menghadirkan Dampak Nyata bagi Indonesia
               </h2>
               <p className="text-sm text-white/90 leading-relaxed">
-                “{SITE_INFO.closingQuote}”
+                â€œ{SITE_INFO.closingQuote}â€
               </p>
               <div className="pt-2">
                 <Link
                   to="/kontak"
-                  className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-md transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-md transition-all hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <span>Ajukan Kemitraan &amp; Kolaborasi</span>
                   <ArrowRight className="w-4 h-4 text-sky-800" />
