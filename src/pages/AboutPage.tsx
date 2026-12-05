@@ -498,7 +498,7 @@ export const AboutPage: React.FC = () => {
                     <div className="relative w-24 aspect-[3/4] sm:w-28 rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
                       <img 
                         src="/Pengurus/ihsan.webp" 
-                        alt="Kolonel Kes Muhammad Ihsan, M.Sc" 
+                        alt="Kolonel (Purn) Muhammad Ihsan, M.Sc" 
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
@@ -509,7 +509,7 @@ export const AboutPage: React.FC = () => {
 
                     <div className="flex-1 space-y-1.5 pt-1">
                       <h4 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                        Kolonel Kes Muhammad Ihsan, M.Sc
+                        Kolonel (Purn) Muhammad Ihsan, M.Sc
                       </h4>
                       <p className="text-xs text-sky-800 font-bold">
                         Ketua Dewan Pengawas (Lemhanas)

@@ -67,7 +67,7 @@ export const SITE_INFO = {
     },
     dewanPengawas: {
       ketua: {
-        name: "Kolonel Kes Muhammad Ihsan, M.Sc (Lemhanas)",
+        name: "Kolonel (Purn) Muhammad Ihsan, M.Sc (Lemhanas)",
         role: "Ketua Dewan Pengawas",
         image: "/Pengurus/ihsan.webp",
         desc: "Mengawasi tata kelola kepatuhan, akuntabilitas, dan integritas organisasi yayasan."
@@ -81,12 +81,12 @@ export const SITE_INFO = {
       desc: "Mengarahkan kebijakan strategis, visi, dan tata nilai keberlanjutan yayasan."
     },
     pengawas: {
-      name: "Kolonel Kes Muhammad Ihsan, M.Sc (Lemhanas)",
+      name: "Kolonel (Purn) Muhammad Ihsan, M.Sc (Lemhanas)",
       role: "Ketua Dewan Pengawas",
       image: "/Pengurus/ihsan.webp",
       desc: "Mengawasi tata kelola kepatuhan, akuntabilitas, dan integritas organisasi yayasan."
     },
-    founders: ["drg. Yulita Dora", "Kolonel Kes Muhammad Ihsan, M.Sc", "Nanda Vesti Naliu, S.M."],
+    founders: ["drg. Yulita Dora", "Kolonel (Purn) Muhammad Ihsan, M.Sc", "Nanda Vesti Naliu, S.M."],
     pengurus: [
       { 
         name: "Nanda Vesti Naliu, S.M.", 
@@ -115,7 +115,7 @@ export const SITE_INFO = {
         image: "/Pengurus/brayen.webp"
       },
       { 
-        name: "Pipit Ambarwati, S.H.", 
+        name: "Mutiara Ayumi", 
         role: "Direktur Riset, Monitoring dan Evaluasi",
         image: "/Pengurus/pipit.webp"
       }
