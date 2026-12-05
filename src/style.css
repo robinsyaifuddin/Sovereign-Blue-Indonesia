@@ -85,7 +85,7 @@
 .animate-marquee-rtl {
   display: flex;
   width: max-content;
-  animation: marquee-rtl 35s linear infinite;
+  animation: marquee-rtl 55s linear infinite;
   will-change: transform;
 }
 
@@ -106,7 +106,7 @@
 .animate-marquee-ltr {
   display: flex;
   width: max-content;
-  animation: marquee-ltr 42s linear infinite;
+  animation: marquee-ltr 60s linear infinite;
   will-change: transform;
 }
 

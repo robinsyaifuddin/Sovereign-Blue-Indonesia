@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
-  Menu, X, ArrowRight, Anchor, ChevronDown
+  Menu, X, ArrowRight, ChevronDown
 } from 'lucide-react';
 import { SITE_INFO as FALLBACK_SITE_INFO, NAV_LINKS } from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
@@ -11,10 +11,31 @@ export const Navbar: React.FC = () => {
   const SITE_INFO = siteInfo || FALLBACK_SITE_INFO;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const isTransparent = isHome && !isScrolled && !mobileMenuOpen;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <header
+      className={`${
+        isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
+      } z-50 w-full transition-all duration-300 ${
+        isTransparent
+          ? 'bg-transparent border-b border-transparent'
+          : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs'
+      }`}
+    >
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
@@ -27,7 +48,13 @@ export const Navbar: React.FC = () => {
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-lg group-hover:opacity-90 transition-opacity" 
             />
             <div className="flex flex-col justify-center">
-              <span className="font-bold text-sm sm:text-base tracking-tight text-slate-900 group-hover:text-blue-950 leading-tight transition-colors">
+              <span
+                className={`font-bold text-sm sm:text-base tracking-tight leading-tight transition-colors duration-300 ${
+                  isTransparent
+                    ? 'text-white group-hover:text-white/90'
+                    : 'text-slate-900 group-hover:text-blue-950'
+                }`}
+              >
                 Sovereign Blue Indonesia
               </span>
             </div>
@@ -50,13 +77,23 @@ export const Navbar: React.FC = () => {
                     <Link
                       to={item.href}
                       className={`group inline-flex items-center gap-1 px-3 py-2 text-sm font-semibold tracking-normal transition-colors duration-200 ${
-                        isActive 
-                          ? 'text-blue-950 font-bold' 
-                          : 'text-slate-600 hover:text-slate-900'
+                        isTransparent
+                          ? isActive
+                            ? 'text-white font-bold'
+                            : 'text-white/90 hover:text-white'
+                          : isActive 
+                            ? 'text-blue-950 font-bold' 
+                            : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 transition-transform group-hover:rotate-180" />
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform group-hover:rotate-180 ${
+                          isTransparent
+                            ? 'text-white/80 group-hover:text-white'
+                            : 'text-slate-400 group-hover:text-slate-700'
+                        }`}
+                      />
                     </Link>
 
                     {/* Dropdown Menu */}
@@ -81,18 +118,26 @@ export const Navbar: React.FC = () => {
                   key={item.label}
                   to={item.href}
                   className={`group relative px-3 py-2 text-sm font-semibold tracking-normal transition-colors duration-200 ${
-                    isActive 
-                      ? 'text-blue-950 font-bold' 
-                      : 'text-slate-600 hover:text-slate-900'
+                    isTransparent
+                      ? isActive
+                        ? 'text-white font-bold'
+                        : 'text-white/90 hover:text-white'
+                      : isActive 
+                        ? 'text-blue-950 font-bold' 
+                        : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <span>{item.label}</span>
                   {/* Subtle Underline */}
                   <span 
                     className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full transition-all duration-200 ${
-                      isActive 
-                        ? 'bg-blue-900 scale-x-100 opacity-100' 
-                        : 'bg-cyan-500 scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
+                      isTransparent
+                        ? isActive
+                          ? 'bg-white scale-x-100 opacity-100'
+                          : 'bg-white/80 scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
+                        : isActive 
+                          ? 'bg-blue-900 scale-x-100 opacity-100' 
+                          : 'bg-cyan-500 scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                     }`}
                   />
                 </Link>
@@ -115,7 +160,11 @@ export const Navbar: React.FC = () => {
           <div className="flex lg:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-900/20"
+              className={`p-1.5 rounded-lg focus:outline-none focus:ring-2 transition-colors ${
+                isTransparent
+                  ? 'text-white hover:bg-white/10 focus:ring-white/30'
+                  : 'text-slate-700 hover:bg-slate-100 focus:ring-blue-900/20'
+              }`}
               aria-label={mobileMenuOpen ? 'Tutup Menu' : 'Buka Menu'}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

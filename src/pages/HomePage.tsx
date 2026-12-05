@@ -215,7 +215,7 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6500);
+    }, 10000);
     return () => clearInterval(timer);
   }, []);
 
@@ -226,25 +226,34 @@ export const HomePage: React.FC = () => {
     <div className="space-y-0 w-full overflow-x-hidden bg-white text-slate-800">
       
       {/* 1. HERO SLIDER SECTION + VALUE PILLARS MARQUEE */}
-      <section className="relative w-full h-[calc(100svh-4rem)] lg:h-[calc(100vh-6.5rem)] max-h-[820px] min-h-[500px] bg-[#070c09] overflow-hidden flex flex-col justify-between">
+      <section className="relative w-full h-[100svh] lg:h-[100vh] max-h-[920px] min-h-[540px] sm:min-h-[620px] bg-[#070c09] overflow-hidden flex flex-col justify-between">
         {/* Background Slider Images */}
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
+            className={`absolute inset-0 transition-opacity duration-[2800ms] ease-in-out ${
               index === currentSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
           >
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover object-center transform scale-105 transition-transform duration-[8000ms]"
+              className={`w-full h-full object-cover object-center transform transition-transform duration-[11000ms] ease-out ${
+                index === currentSlide ? 'scale-105' : 'scale-100'
+              }`}
             />
             {/* Gradasi Elegan: Hitam Pekat & Emerald Halus di Kiri ke Transparan di Kanan */}
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
                 background: 'linear-gradient(90deg, rgba(7, 12, 9, 0.98) 0%, rgba(6, 28, 20, 0.90) 38%, rgba(6, 28, 20, 0.45) 72%, rgba(7, 12, 9, 0.15) 100%)'
+              }}
+            />
+            {/* Gradasi atas halus agar teks navbar putih tetap tajam & terbaca */}
+            <div 
+              className="absolute inset-x-0 top-0 h-32 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to bottom, rgba(7, 12, 9, 0.6) 0%, rgba(7, 12, 9, 0.2) 55%, transparent 100%)'
               }}
             />
             {/* Penyeimbang bayangan bawah untuk perangkat mobile */}
@@ -257,32 +266,40 @@ export const HomePage: React.FC = () => {
           </div>
         ))}
 
-        {/* Content Container (Center Aligned Flex Grow) */}
-        <div className="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-2 pb-0">
-          <div className="max-w-4xl relative min-h-[220px] sm:min-h-[250px] lg:min-h-[260px]">
+        {/* Content Container (Editorial Alignment) */}
+        <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-16 pb-2 sm:pt-24 sm:pb-0">
+          <div className="max-w-4xl relative min-h-[260px] sm:min-h-[270px] lg:min-h-[280px]">
             {HERO_SLIDES.map((slide, index) => (
               <div
                 key={index}
-                className={`transition-opacity duration-500 space-y-3 sm:space-y-4 lg:space-y-4 ${
+                className={`transition-all duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)] space-y-3.5 sm:space-y-4 lg:space-y-5 ${
                   index === currentSlide
-                    ? 'opacity-100 relative pointer-events-auto'
-                    : 'opacity-0 absolute inset-0 pointer-events-none'
+                    ? 'opacity-100 translate-y-0 delay-500 relative pointer-events-auto'
+                    : 'opacity-0 translate-y-3 absolute inset-0 pointer-events-none'
                 }`}
               >
+                {/* Eyebrow Tipografi Murni (Tanpa Box/Shape) */}
+                <div className="flex items-center gap-2.5">
+                  <span className="w-6 sm:w-8 h-[1.5px] bg-cyan-400 rounded-full shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200/95">
+                    {slide.badge}
+                  </span>
+                </div>
+
                 {/* Heading Modern Lebih Besar & Berbobot */}
-                <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[70px] font-extrabold tracking-tight text-white drop-shadow-md leading-[1.1] max-w-3xl">
+                <h1 className="text-[36px] sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[70px] font-extrabold tracking-tight text-white drop-shadow-md leading-[1.08] max-w-3xl">
                   {slide.title}
                 </h1>
 
-                <p className="text-sm sm:text-lg lg:text-xl text-stone-200/90 leading-relaxed max-w-2xl font-normal drop-shadow-sm line-clamp-3 sm:line-clamp-none">
+                <p className="text-[15px] sm:text-lg lg:text-xl text-stone-200/90 leading-relaxed max-w-2xl font-normal drop-shadow-sm">
                   {slide.subtitle}
                 </p>
 
-                {/* Modern Action Buttons */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-1.5">
+                {/* Modern Action Buttons (Kompak & Sejajar di Mobile maupun Desktop) */}
+                <div className="flex flex-wrap items-center gap-3 pt-1.5 sm:pt-2">
                   <Link
                     to="/program"
-                    className="bg-aurora-btn text-white font-bold px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-blue-950/20 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                    className="bg-aurora-btn text-white font-bold px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-blue-950/25 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                   >
                     <span>Pelajari Program</span>
                     <ArrowRight className="w-4 h-4 text-white/90" />
@@ -290,7 +307,7 @@ export const HomePage: React.FC = () => {
                   
                   <Link
                     to="/kontak"
-                    className="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-semibold px-6 py-3 rounded-full text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm"
+                    className="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-semibold px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm"
                   >
                     <Compass className="w-4 h-4 text-cyan-300" />
                     <span>Hubungi Kami</span>
@@ -301,7 +318,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Slide Indicator Dots */}
-          <div className="flex items-center gap-2 pt-2 sm:pt-2.5 pb-2">
+          <div className="flex items-center gap-2 pt-3.5 sm:pt-6 pb-1 sm:pb-2">
             {HERO_SLIDES.map((_, i) => (
               <button
                 key={i}
@@ -340,55 +357,37 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. PROFIL INSTITUSI & SAMBUTAN (Layout 60/40 dengan Proporsi Ringkas & Presisi) */}
-      <section className="py-12 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-10 pb-6 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Foto Kolase Artistik Bertingkat (Multi-frame Slice Mosaic - Compact Scale) */}
-          <div className="lg:col-span-5 relative flex justify-center lg:justify-end lg:pr-4">
-            <div className="relative w-full max-w-[310px] sm:max-w-[340px] h-[330px] sm:h-[360px]">
-              {/* Gambar dasar / latar utama */}
-              <div className="absolute inset-x-5 inset-y-4 overflow-hidden rounded-xl shadow-md border border-slate-200/80 bg-slate-100">
+          {/* Grid Bento Foto Editorial (Rapi, Simetris, & Proporsional) */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end lg:pr-4">
+            <div className="grid grid-cols-12 gap-2.5 w-full max-w-[350px] sm:max-w-[380px] h-[290px] sm:h-[320px]">
+              {/* Frame Utama Kiri */}
+              <div className="col-span-7 h-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                 <img
-                  src="/hero/hero1.webp"
-                  alt="Sovereign Blue Foundation"
-                  className="w-full h-full object-cover filter contrast-[1.03]"
+                  src="/hero/hero2.webp"
+                  alt="Pendidikan Maritim Sovereign Blue Indonesia"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>
 
-              {/* Panel pecahan kiri atas (overlap frame dengan garis border putih) */}
-              <div className="absolute -top-1 left-0 w-3/5 h-3/5 rounded-xl overflow-hidden shadow-xl border-[2.5px] border-white bg-slate-100 transition-transform duration-500 hover:-translate-y-1">
-                <img
-                  src="/hero/hero1.webp"
-                  alt=""
-                  className="w-[170%] h-[170%] max-w-none object-cover -translate-x-3 -translate-y-3"
-                />
-              </div>
-
-              {/* Panel pecahan vertikal kanan */}
-              <div className="absolute top-5 right-0 w-[27%] h-3/5 rounded-xl overflow-hidden shadow-lg border-[2.5px] border-white bg-slate-100 transition-transform duration-500 hover:translate-y-1">
-                <img
-                  src="/hero/hero1.webp"
-                  alt=""
-                  className="w-[360%] h-[170%] max-w-none object-cover -translate-x-[68%] -translate-y-8"
-                />
-              </div>
-
-              {/* Panel pecahan kanan bawah */}
-              <div className="absolute bottom-0 right-2 w-7/12 h-1/2 rounded-xl overflow-hidden shadow-xl border-[2.5px] border-white bg-slate-100 transition-transform duration-500 hover:translate-x-1">
-                <img
-                  src="/hero/hero1.webp"
-                  alt=""
-                  className="w-[175%] h-[200%] max-w-none object-cover -translate-x-[42%] -translate-y-[48%]"
-                />
-              </div>
-
-              {/* Aksen pecahan kecil kiri bawah */}
-              <div className="absolute bottom-3 left-2 w-14 h-14 rounded-lg overflow-hidden shadow-md border-2 border-white bg-slate-100 transition-transform duration-500 hover:scale-105">
-                <img
-                  src="/hero/hero1.webp"
-                  alt=""
-                  className="w-[500%] h-[500%] max-w-none object-cover -translate-x-[15%] -translate-y-[80%]"
-                />
+              {/* Kolom Kanan: 2 Frame Bertumpuk */}
+              <div className="col-span-5 h-full grid grid-rows-2 gap-3">
+                <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
+                  <img
+                    src="/hero/hero3.webp"
+                    alt="Ekonomi Biru Pesisir"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
+                  <img
+                    src="/hero/hero4.webp"
+                    alt="Konservasi Ekosistem Laut"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -420,7 +419,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. PROGRAM UNGGULAN & KURIKULUM (Clean White Section with Modern Glassmorphism Cards) */}
-      <section className="relative pt-20 pb-10 lg:pt-24 lg:pb-12 bg-white">
+      <section className="relative pt-6 pb-8 lg:pt-20 lg:pb-12 bg-white">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           {/* Header Minimalist Clean Frame */}
@@ -482,7 +481,7 @@ export const HomePage: React.FC = () => {
                   <div className={`absolute inset-0 transition-opacity duration-500 ${
                     isSelected 
                       ? 'bg-gradient-to-t from-[#03203c]/95 via-[#07325b]/80 to-transparent' 
-                      : 'bg-gradient-to-t from-[#021b35]/85 via-[#07325b]/60 to-transparent group-hover/card:bg-gradient-to-t group-hover/card:from-[#03203c]/95 group-hover/card:via-[#07325b]/85 group-hover/card:to-[#07325b]/70'
+                      : 'bg-gradient-to-b from-[#03203c]/65 via-[#07325b]/60 to-[#021b35]/90 group-hover/card:bg-gradient-to-t group-hover/card:from-[#03203c]/95 group-hover/card:via-[#07325b]/85 group-hover/card:to-[#07325b]/70'
                   }`} />
 
                   {/* KONDISI EXPANDED: Melebar ke Samping dengan Emerald Gradient & Glass Tiles */}
@@ -555,14 +554,14 @@ export const HomePage: React.FC = () => {
 
                     </div>
                   ) : (
-                    /* KONDISI COLLAPSED: Strip Vertikal Hijau Keputihan dengan Teks Bersih & Hover State Hijau */
+                    /* KONDISI COLLAPSED: Strip Vertikal dengan Teks & Icon Putih Bersih */
                     <div className="relative z-10 h-full p-5 flex flex-col justify-between items-center text-center transition-colors duration-300">
                       <div className="flex flex-col items-center gap-2.5">
-                        <span className="text-sm font-bold text-sky-950 group-hover/card:text-white transition-colors">
+                        <span className="text-sm font-bold text-white transition-colors">
                           {prog.number}
                         </span>
                         {/* Icon murni tanpa shape kaku */}
-                        <IconComp className="w-3.5 h-3.5 text-sky-900 group-hover/card:text-sky-200 stroke-[2] transition-colors" />
+                        <IconComp className="w-3.5 h-3.5 text-white stroke-[2] transition-colors" />
                       </div>
 
                       {/* Icon klik murni tanpa shape bulatan, berwarna putih */}
@@ -575,16 +574,16 @@ export const HomePage: React.FC = () => {
 
                       {/* Teks Vertikal Reguler Selaras */}
                       <div className="[writing-mode:vertical-rl] rotate-180 flex items-center gap-2.5 transition-colors">
-                        <span className="text-[10px] uppercase tracking-widest text-sky-800/80 group-hover/card:text-sky-200/90 font-normal">
+                        <span className="text-[10px] uppercase tracking-widest text-white/80 group-hover/card:text-white/90 font-normal">
                           {prog.category}
                         </span>
-                        <span className="text-xs font-semibold text-sky-950 group-hover/card:text-white tracking-wide whitespace-nowrap">
+                        <span className="text-xs font-semibold text-white tracking-wide whitespace-nowrap">
                           {prog.title}
                         </span>
                       </div>
 
-                      {/* Indicator titik hijau segar */}
-                      <div className="w-2 h-2 rounded-full bg-sky-700/60 group-hover/card:bg-sky-400 group-hover/card:scale-125 transition-all" />
+                      {/* Indicator titik putih */}
+                      <div className="w-2 h-2 rounded-full bg-white/70 group-hover/card:bg-white group-hover/card:scale-125 transition-all" />
                     </div>
                   )}
                 </div>
