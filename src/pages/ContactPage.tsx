@@ -15,28 +15,28 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
   {
     id: "01",
-    question: "Bagaimana cara berkolaborasi atau bermitra dengan Sovereign Blue Foundation?",
-    answer: "Kami menyambut baik kemitraan institusi pendidikan, universitas (KKN Tematik & riset sains), korporasi (CSR & ESG Blue Carbon), maupun lembaga nirlaba. Anda dapat mengisi formulir kontak atau mengirim proposal ke partnership@sovereignblue.org."
+    question: "Bagaimana cara berkolaborasi atau bermitra dengan Sovereign Blue Foundation (SBF)?",
+    answer: "Kami terbuka untuk kemitraan dengan pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha (hibah & CSR), serta organisasi internasional. Anda dapat mengisi formulir kontak atau mengirim proposal ke partnership@sovereignblue.org."
   },
   {
     id: "02",
-    question: "Di mana saja wilayah kerja operasional yayasan saat ini?",
-    answer: "Sekretariat utama dan wilayah kerja lapangan terpadu berfokus di kawasan pesisir kepulauan (Pulau Rote dan pulau-pulau sekitarnya) bersama komunitas adat bahari setempat."
+    question: "Di mana kedudukan dan pusat koordinasi Sovereign Blue Foundation?",
+    answer: "Sovereign Blue Foundation berkedudukan di Jakarta, Indonesia sebagai pusat koordinasi dan AI & Sustainability Research Hub, dengan jangkauan program percontohan nasional dan kemitraan internasional."
   },
   {
     id: "03",
-    question: "Bagaimana alur donasi program dan akuntabilitasnya?",
-    answer: "Seluruh donasi untuk adopsi pohon mangrove, beasiswa anak pesisir, maupun restorasi karang spider reef disalurkan secara transparan dengan laporan perkembangan dan geotagging periodik yang dapat diakses oleh donatur."
+    question: "Apa saja fokus program utama Sovereign Blue Foundation?",
+    answer: "SBF berfokus pada empat pilar utama: Artificial Intelligence & Digital Innovation, Food Security & Sustainable Agriculture, Green Energy & Climate Solutions, serta Conservation, Education & Sustainable Tourism."
   },
   {
     id: "04",
-    question: "Apakah masyarakat umum bisa berkunjung ke Learning Center atau sentra ekowisata binaan?",
-    answer: "Tentu. Kami memfasilitasi program visitasi ekowisata bertanggung jawab, studi lapangan mahasiswa, dan keterlibatan komunitas. Silakan konfirmasi rencana kedatangan via WhatsApp sekretariat terlebih dahulu."
+    question: "Bagaimana model keberlanjutan dan pendanaan program SBF bekerja?",
+    answer: "SBF mengintegrasikan diversifikasi sumber pendanaan (hibah internasional, CSR, kemitraan akademik, kontribusi wisatawan), pengembangan produk ramah lingkungan & paket wisata edukatif, serta reinvestasi sosial untuk pendidikan dan konservasi."
   },
   {
     id: "05",
-    question: "Apakah tersedia program beasiswa pendidikan maritim?",
-    answer: "Ya, Sovereign Blue Foundation menyediakan beasiswa penuh bagi putra-putri keluarga nelayan berprestasi di wilayah pesisir binaan untuk jenjang sekolah hingga perguruan tinggi bidang kelautan dan teknologi."
+    question: "Apakah tersedia program pelatihan literasi AI atau keterampilan energi hijau?",
+    answer: "Ya, melalui AI Academy dan program Green Skills, SBF menyelenggarakan pelatihan literasi AI, etika teknologi, dan keterampilan transisi energi bagi pelajar, mahasiswa, dan talenta muda."
   }
 ];
 
@@ -94,13 +94,13 @@ export const ContactPage: React.FC = () => {
                 <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                Mari Terhubung <br />
-                <span className="font-extrabold text-sky-900">Dengan Sovereign <br />Blue Indonesia</span>
+                Mari Berkolaborasi <br />
+                <span className="font-extrabold text-sky-900">Bersama Sovereign <br />Blue Foundation</span>
               </h1>
             </div>
             <div className="lg:col-span-5 pb-1">
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal">
-                Punya pertanyaan seputar program kemaritiman, kemitraan CSR/ESG, penelitian universitas, atau donasi konservasi laut? Tim sekretariat kami siap menyambut Anda.
+                Terbuka untuk kolaborasi riset AI, ketahanan pangan, transisi energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan menuju Visi Indonesia Emas 2045.
               </p>
             </div>
           </div>
@@ -114,7 +114,7 @@ export const ContactPage: React.FC = () => {
             />
             <div className="absolute inset-0 bg-stone-900/10 pointer-events-none" />
             <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-3 py-1.5 rounded bg-stone-900/80 backdrop-blur-sm text-stone-100 text-[11px] ">
-              Sovereign Blue Indonesia &bull; Konservasi &amp; Kemaritiman
+              Sovereign Blue Foundation &bull; Jakarta, Indonesia
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="p-4 rounded-xl bg-white border border-stone-200/90 shadow-2xs space-y-1.5 sm:col-span-2 hover:border-sky-300 transition-colors">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
-                    Alamat Kampus
+                    Kedudukan &amp; Sekretariat
                   </span>
                   <p className="text-xs text-stone-700 leading-relaxed">
                     {SITE_INFO.address.full}
@@ -290,14 +290,13 @@ export const ContactPage: React.FC = () => {
                           onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all cursor-pointer"
                         >
-                          <option value="Kemitraan & Kolaborasi Program">Kemitraan & Kolaborasi Program</option>
-                          <option value="Program Ekowisata & Homestay">Program Ekowisata & Homestay</option>
-                          <option value="Konservasi Laut & Blue Carbon">Konservasi Laut & Blue Carbon</option>
-                          <option value="Beasiswa Pendidikan Bahari">Beasiswa Pendidikan Bahari</option>
-                          <option value="Donasi & Sponsorship">Donasi & Sponsorship</option>
+                          <option value="Kemitraan & Kolaborasi Program">Kemitraan &amp; Kolaborasi Program</option>
+                          <option value="Riset AI & AI Academy">Riset AI &amp; AI Academy</option>
+                          <option value="Ketahanan Pangan & Smart Farming">Ketahanan Pangan &amp; Smart Farming</option>
+                          <option value="Transisi Energi Hijau & Green Skills">Transisi Energi Hijau &amp; Green Skills</option>
+                          <option value="Konservasi, Adopsi Mangrove & Pariwisata">Konservasi, Adopsi Mangrove &amp; Pariwisata</option>
+                          <option value="Hibah, CSR & Kemitraan Akademik">Hibah, CSR &amp; Kemitraan Akademik</option>
                           <option value="Pertanyaan Umum">Pertanyaan Umum</option>
-                          <option value="Wakaf & Infaq Sarana">Wakaf & Infaq Sarana</option>
-                          <option value="Pertanyaan Umum">Pertanyaan Umum Lainnya</option>
                         </select>
                       </div>
                     </div>
@@ -414,7 +413,7 @@ export const ContactPage: React.FC = () => {
                 Lokasi
               </span>
               <h3 className="text-2xl font-light text-stone-900">
-                Peta Sovereign Blue Indonesia
+                Peta Lokasi Sovereign Blue Foundation
               </h3>
             </div>
             <a
@@ -430,8 +429,8 @@ export const ContactPage: React.FC = () => {
 
           <div className="rounded-xl overflow-hidden border border-stone-300/80 h-[380px] sm:h-[440px] w-full bg-stone-200">
             <iframe
-              title="Peta Lokasi Sovereign Blue Secretariat"
-              src={`https://maps.google.com/maps?q=Ponpes+Sovereign Blue,+Kp.+Baru,+Kota+Agung+Barat&t=&z=16&ie=UTF8&iwloc=&output=embed`}
+              title="Peta Lokasi Sovereign Blue Foundation Jakarta"
+              src={`https://maps.google.com/maps?q=Jakarta,Indonesia&t=&z=12&ie=UTF8&iwloc=&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0 }}

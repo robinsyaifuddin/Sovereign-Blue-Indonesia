@@ -1,75 +1,87 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  ArrowRight, ShieldCheck, BookOpen, GraduationCap, 
-  Building2, Users, CheckCircle2,
-  Award, Compass, PhoneCall, Calendar, Sparkles, Languages,
-  Library, HeartHandshake, MapPin, Check, ChevronRight, Clock,
+  ArrowRight, ShieldCheck, GraduationCap, 
+  Award, Compass, Clock, Check,
   X, ZoomIn,
-  Image as ImageIcon, MousePointerClick, Newspaper
+  MousePointerClick, Newspaper, Cpu, Sprout, Zap
 } from 'lucide-react';
-import { SITE_INFO as FALLBACK_SITE_INFO, PROGRAMS as FALLBACK_PROGRAMS, FACILITIES as FALLBACK_FACILITIES, NEWS_DATA as FALLBACK_NEWS, LATEST_POSTS as FALLBACK_LATEST_POSTS, GALLERY_ITEMS as FALLBACK_GALLERY } from '../data/siteData';
+import {
+  SITE_INFO as FALLBACK_SITE_INFO,
+  PROGRAMS as FALLBACK_PROGRAMS,
+  FACILITIES as FALLBACK_FACILITIES,
+  NEWS_DATA as FALLBACK_NEWS,
+  GALLERY_ITEMS as FALLBACK_GALLERY,
+  INDONESIA_CONTEXT,
+  STRATEGIC_APPROACHES
+} from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
 import { createSlug } from '../utils/slug';
 import { getImageUrl } from '../utils/imageHelper';
 
 const HERO_SLIDES = [
   {
-    image: "/hero/hero1.webp",
-    title: "Pariwisata Berkelanjutan di Pulau Terluar Nusantara",
-    subtitle: "Mengembangkan potensi ekowisata berbasis komunitas yang melestarikan alam samudra dan mengangkat harkat ekonomi lokal.",
-    badge: "GSTC-Aligned Ecotourism"
+    image: "/hero/hero1.png",
+    title: "Advancing Intelligence, Resilience & Sustainability",
+    subtitle: "Yayasan nirlaba di Jakarta yang mempercepat kemajuan ilmu pengetahuan, teknologi, AI, dan pembangunan berkelanjutan melalui riset, inovasi, pendidikan, dan kolaborasi lintas sektor.",
+    badge: "Sovereign Blue Foundation"
   },
   {
-    image: "/hero/hero2.webp",
-    title: "Mencerdaskan Generasi Emas Pesisir Indonesia",
-    subtitle: "Fasilitas belajar modern ramah surya, kurikulum literasi maritim digital, dan beasiswa bahari penuh untuk anak-anak kepulauan terluar.",
-    badge: "Marine Education & Literacy"
+    image: "/hero/hero2.png",
+    title: "Artificial Intelligence & Digital Innovation",
+    subtitle: "Mengembangkan pemanfaatan kecerdasan buatan yang etis, inklusif, dan bertanggung jawab (AI for Public Good, Responsible AI & AI Academy) untuk menjawab tantangan sosial, ekonomi, dan lingkungan.",
+    badge: "Program 01 • AI & Digital Innovation"
   },
   {
-    image: "/hero/hero3.webp",
-    title: "Kedaulatan Ekonomi dari Laut Kita Sendiri",
-    subtitle: "Hilirisasi rumput laut regeneratif, fasilitas rantai dingin surya (Solar Cold Chain), dan koperasi nelayan modern terhubung pasar global.",
-    badge: "Blue Economy & Independence"
+    image: "/hero/hero3.png",
+    title: "Food Security & Sustainable Agriculture",
+    subtitle: "Memperkuat ketahanan pangan nasional melalui pertanian presisi berbasis AI dan data (Smart Farming), diversifikasi pangan lokal, teknologi pascapanen, serta adaptasi perubahan iklim.",
+    badge: "Program 02 • Ketahanan Pangan"
   },
   {
-    image: "/hero/hero4.webp",
-    title: "Merestorasi Ekosistem Laut dan Pesisir",
-    subtitle: "Perlindungan keanekaragaman hayati samudra, restorasi spider reef, dan mitigasi krisis iklim bersama komunitas adat kepulauan.",
-    badge: "Marine Conservation & Blue Carbon"
+    image: "/hero/hero4.png",
+    title: "Green Energy & Climate Solutions",
+    subtitle: "Mempercepat adopsi energi hijau yang adil melalui proyek demonstrasi energi surya berbasis komunitas, pengelolaan Smart Energy berbasis data, dan pelatihan Green Skills generasi muda.",
+    badge: "Program 03 • Energi Hijau"
+  },
+  {
+    image: "/hero/hero5.png",
+    title: "Conservation, Education & Sustainable Tourism",
+    subtitle: "Menyatukan konservasi keanekaragaman hayati, pendidikan keberlanjutan, dan pariwisata regeneratif berbasis budaya untuk menjadikan Indonesia Global Living Laboratory menuju 2045.",
+    badge: "Program 04 • Konservasi & Wisata"
   }
 ];
 
 const STRIP_PILLARS = [
   {
-    icon: Compass,
-    title: "Pariwisata Berkelanjutan",
-    desc: "Community-based ecotourism & sertifikasi GSTC",
-    tag: "Ekowisata"
+    icon: Cpu,
+    title: "AI & Inovasi Digital",
+    desc: "AI for Public Good, Responsible AI & AI Academy",
+    tag: "Kecerdasan Buatan"
   },
   {
-    icon: GraduationCap,
-    title: "Pendidikan Maritim",
-    desc: "Learning center surya & beasiswa penuh pesisir",
-    tag: "Literasi Bahari"
+    icon: Sprout,
+    title: "Ketahanan Pangan",
+    desc: "Smart Farming, Food Innovation & Pangan Lokal",
+    tag: "Pertanian Cerdas"
   },
   {
-    icon: Award,
-    title: "Ekonomi Biru",
-    desc: "Solar cold chain & budidaya rumput laut",
-    tag: "Kemandirian"
+    icon: Zap,
+    title: "Energi Hijau",
+    desc: "Renewable Energy, Smart Energy & Green Skills",
+    tag: "Transisi Energi"
   },
   {
     icon: ShieldCheck,
-    title: "Konservasi Laut",
-    desc: "Restorasi terumbu karang & zero plastic islands",
-    tag: "Blue Carbon"
+    title: "Konservasi & Iklim",
+    desc: "Restorasi ekosistem & pemantauan berbasis teknologi",
+    tag: "Biodiversity"
   },
   {
-    icon: HeartHandshake,
-    title: "Masyarakat Adat",
-    desc: "Pemberdayaan kearifan lokal pesisir nusantara",
-    tag: "Komunitas"
+    icon: Compass,
+    title: "Pendidikan & Pariwisata",
+    desc: "Future Education & Pariwisata Regeneratif",
+    tag: "Berkelanjutan"
   }
 ];
 
@@ -123,92 +135,92 @@ export const HomePage: React.FC = () => {
 
   const PROGRAM_DATA = [
     {
-      id: "tourism",
+      id: "ai-digital",
       category: "Pilar 01",
       number: "01",
-      title: "Pariwisata Berkelanjutan",
-      subtitle: "Community-Based Ecotourism & Sertifikasi GSTC",
-      desc: "Transformasi desa wisata ramah lingkungan, audit jejak karbon destinasi, standardisasi homestay bertenaga surya, dan sertifikasi pemandu wisata bahari.",
+      title: "Artificial Intelligence & Digital Innovation",
+      subtitle: "AI for Public Good, Responsible AI & AI Academy",
+      desc: "Mendorong pemanfaatan kecerdasan buatan yang etis, inklusif, dan bertanggung jawab untuk menjawab tantangan pendidikan, pangan, dan lingkungan di Indonesia.",
       highlights: [
-        "Sertifikasi Ekowisata Internasional GSTC",
-        "Standardisasi Homestay Berkelanjutan",
-        "Akademi Pemandu Wisata & Penyelamatan Laut",
-        "Revitalisasi Seni Musik Sasando & Tenun Ikat"
+        "AI for Public Good: inovasi AI untuk pendidikan, pangan & lingkungan",
+        "Responsible AI: riset etika, tata kelola dan keamanan AI",
+        "AI Academy: literasi AI serta pengembangan talenta digital",
+        "AI & Sustainability Research Hub berpusat di Jakarta"
       ],
-      link: "/program#tourism",
-      linkLabel: "Pelajari Ekowisata",
-      image: "/hero/hero1.webp",
-      quote: "Pariwisata yang bermartabat adalah pariwisata yang menjaga kelestarian alam dan menyejahterakan warga lokal.",
-      quoteSource: "Prinsip Ekowisata",
-      icon: Compass,
-      badge: "GSTC Certified",
-      stats: { value: "180%", label: "Kenaikan Income Warga" }
+      link: "/program#ai-digital",
+      linkLabel: "Pelajari AI & Inovasi",
+      image: "/hero/hero2.png",
+      quote: "Mengembangkan kecerdasan buatan yang etis, inklusif, dan bertanggung jawab untuk kepentingan publik.",
+      quoteSource: "Misi Strategis SBF",
+      icon: Cpu,
+      badge: "AI & Digital",
+      stats: { value: "1.000+", label: "Target Peserta AI" }
     },
     {
-      id: "education",
+      id: "food-security",
       category: "Pilar 02",
       number: "02",
-      title: "Pendidikan & Literasi Maritim",
-      subtitle: "Marine Learning Centers & Beasiswa Pesisir",
-      desc: "Pembangunan pusat belajar mandiri bertenaga surya di pulau terpencil, kurikulum sains kelautan kontekstual, dan beasiswa penuh bagi putra-putri nelayan.",
+      title: "Food Security & Sustainable Agriculture",
+      subtitle: "Smart Farming, Food Innovation & Climate-Resilient",
+      desc: "Memperkuat ketahanan pangan nasional melalui pertanian presisi berbasis AI dan data, diversifikasi pangan lokal, teknologi pascapanen, dan adaptasi iklim.",
       highlights: [
-        "6 Unit Marine Learning Center Bertenaga Surya",
-        "Kurikulum Literasi Maritim Kontekstual",
-        "Beasiswa Penuh Jenjang SMP hingga PTN",
-        "Pelatihan Vokasi Pemuda & Teknisi Perahu"
+        "Smart Farming: pertanian presisi berbasis AI dan data",
+        "Food Innovation: diversifikasi pangan lokal & teknologi pascapanen",
+        "Climate-Resilient Agriculture: adaptasi terhadap perubahan iklim",
+        "Pemberdayaan petani & penguatan sistem pangan lokal"
       ],
-      link: "/program#education",
-      linkLabel: "Lihat Program Pendidikan",
-      image: "/hero/hero2.webp",
-      quote: "Mendidik generasi maritim adalah mengembalikan kedaulatan masa depan bangsa di lautan.",
-      quoteSource: "Visi Bahari",
-      icon: GraduationCap,
-      badge: "100 Siswa Lulus",
-      stats: { value: "1.200+", label: "Anak Terlayani" }
+      link: "/program#food-security",
+      linkLabel: "Lihat Ketahanan Pangan",
+      image: "/hero/hero3.png",
+      quote: "Memperkuat sistem pangan lokal melalui riset, teknologi tepat guna, dan pertanian cerdas berkelanjutan.",
+      quoteSource: "Solusi Pangan SBF",
+      icon: Sprout,
+      badge: "Smart Farming",
+      stats: { value: "500+", label: "Petani Terjangkau" }
     },
     {
-      id: "economy",
+      id: "green-energy",
       category: "Pilar 03",
       number: "03",
-      title: "Ekonomi Biru & Rantai Dingin",
-      subtitle: "Budidaya Regeneratif & Koperasi Nelayan Modern",
-      desc: "Membasmi ketergantungan nelayan pada tengkulak dengan fasilitas mesin es bertenaga surya (Solar Cold Chain), budidaya rumput laut higienis, dan hilirisasi nira lontar.",
+      title: "Green Energy & Climate Solutions",
+      subtitle: "Renewable Energy, Smart Energy & Green Skills",
+      desc: "Mempercepat adopsi energi hijau yang adil melalui proyek demonstrasi energi surya berbasis komunitas, pengelolaan energi berbasis data, dan pelatihan Green Skills.",
       highlights: [
-        "Solar Cold Chain Mesin Es Tenaga Surya",
-        "Solar Dome Dryer Rumput Laut Ekspor",
-        "Hilirisasi Gula & Nira Pohon Lontar Organik",
-        "Garam Laut Artisanal Alami Tunnel Kaca"
+        "Renewable Energy: demonstrasi energi surya & teknologi bersih",
+        "Smart Energy: efisiensi & pengelolaan energi berbasis data",
+        "Green Skills: pelatihan keterampilan transisi energi generasi muda",
+        "Kolaborasi riset untuk mendukung transisi energi bersih"
       ],
-      link: "/program#economy",
-      linkLabel: "Jelajahi Ekonomi Biru",
-      image: "/hero/hero3.webp",
-      quote: "Lautan Indonesia berlimpah, kemakmurannya harus kembali penuh kepada nelayan yang merawatnya.",
-      quoteSource: "Kedaulatan Maritim",
-      icon: Award,
-      badge: "Solar Cold Chain",
-      stats: { value: "+60%", label: "Margin Nelayan" }
+      link: "/program#green-energy",
+      linkLabel: "Jelajahi Energi Hijau",
+      image: "/hero/hero4.png",
+      quote: "Mempercepat adopsi energi hijau dan mendukung transisi energi yang adil bagi masyarakat Indonesia.",
+      quoteSource: "Transisi Energi SBF",
+      icon: Zap,
+      badge: "Green Energy",
+      stats: { value: "3+", label: "Proyek Demonstrasi" }
     },
     {
-      id: "environment",
+      id: "conservation-tourism",
       category: "Pilar 04",
       number: "04",
-      title: "Konservasi Lingkungan Laut",
-      subtitle: "Restorasi Karang, Blue Carbon & Zero-Plastic",
-      desc: "Transplantasi karang tahan panas spider reef, penanaman sabuk hijau mangrove penyerap karbon, dan inisiatif Bank Sampah penukar sembako bebas plastik.",
+      title: "Conservation, Education & Sustainable Tourism",
+      subtitle: "Biodiversity, Future Education & Regenerative Tourism",
+      desc: "Menyatukan pariwisata regeneratif berbasis budaya, pendidikan keberlanjutan, dan pemantauan konservasi ekosistem berbasis teknologi dalam satu kerangka pembangunan.",
       highlights: [
-        "15.000+ Mangrove Ditanam (Survival Rate 92%)",
-        "Restorasi Terumbu Karang Spider Reef",
-        "5 Desa Berhasil Raih Bebas Sampah Plastik",
-        "Patroli Komunitas Adat Cegah Destructive Fishing"
+        "Biodiversity Conservation: restorasi & pemantauan ekosistem",
+        "Future Education: pendidikan lingkungan, teknologi & keberlanjutan",
+        "Regenerative Tourism: pariwisata berbasis budaya & konservasi",
+        "Program adopsi mangrove & paket wisata edukatif"
       ],
-      link: "/program#environment",
-      linkLabel: "Bersama Jaga Laut",
-      image: "/hero/hero4.webp",
-      quote: "Merawat karang dan mangrove adalah menjaga benteng masa depan bumi kita dari krisis iklim.",
-      quoteSource: "Sains Konservasi",
-      icon: ShieldCheck,
-      badge: "Zero Plastic Islands",
-      stats: { value: "25 Ton", label: "Sampah Diangkat" }
+      link: "/program#conservation-tourism",
+      linkLabel: "Lihat Konservasi & Wisata",
+      image: "/hero/hero5.png",
+      quote: "Menghubungkan pariwisata, pendidikan, dan lingkungan untuk masa depan Indonesia yang berkelanjutan.",
+      quoteSource: "The SBF Indonesia",
+      icon: Compass,
+      badge: "Regenerative",
+      stats: { value: "2045", label: "Visi Indonesia Emas" }
     }
   ];
 
@@ -226,7 +238,7 @@ export const HomePage: React.FC = () => {
     <div className="space-y-0 w-full overflow-x-hidden bg-white text-slate-800">
       
       {/* 1. HERO SLIDER SECTION + VALUE PILLARS MARQUEE */}
-      <section className="relative w-full h-[100svh] lg:h-[100vh] max-h-[920px] min-h-[540px] sm:min-h-[620px] bg-[#070c09] overflow-hidden flex flex-col justify-between">
+      <section className="relative w-full h-[100svh] max-h-[900px] min-h-[540px] sm:min-h-[600px] bg-[#03203c] overflow-hidden flex flex-col justify-between">
         {/* Background Slider Images */}
         {HERO_SLIDES.map((slide, index) => (
           <div
@@ -267,7 +279,7 @@ export const HomePage: React.FC = () => {
         ))}
 
         {/* Content Container (Editorial Alignment) */}
-        <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-16 pb-2 sm:pt-24 sm:pb-0">
+        <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-16 pb-2 sm:pt-20 sm:pb-0">
           <div className="max-w-4xl relative min-h-[260px] sm:min-h-[270px] lg:min-h-[280px]">
             {HERO_SLIDES.map((slide, index) => (
               <div
@@ -278,14 +290,6 @@ export const HomePage: React.FC = () => {
                     : 'opacity-0 translate-y-3 absolute inset-0 pointer-events-none'
                 }`}
               >
-                {/* Eyebrow Tipografi Murni (Tanpa Box/Shape) */}
-                <div className="flex items-center gap-2.5">
-                  <span className="w-6 sm:w-8 h-[1.5px] bg-cyan-400 rounded-full shrink-0" />
-                  <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200/95">
-                    {slide.badge}
-                  </span>
-                </div>
-
                 {/* Heading Modern Lebih Besar & Berbobot */}
                 <h1 className="text-[36px] sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[70px] font-extrabold tracking-tight text-white drop-shadow-md leading-[1.08] max-w-3xl">
                   {slide.title}
@@ -295,36 +299,36 @@ export const HomePage: React.FC = () => {
                   {slide.subtitle}
                 </p>
 
-                {/* Modern Action Buttons (Kompak & Sejajar di Mobile maupun Desktop) */}
-                <div className="flex flex-wrap items-center gap-3 pt-1.5 sm:pt-2">
+                {/* Action Links: Tanpa Shape, Garis Bawah + Icon Panah ke Samping */}
+                <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-2 sm:pt-3">
                   <Link
                     to="/program"
-                    className="bg-aurora-btn text-white font-bold px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-blue-950/25 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                    className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-sky-600 hover:border-white text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors duration-200 active:scale-[0.98]"
                   >
                     <span>Pelajari Program</span>
-                    <ArrowRight className="w-4 h-4 text-white/90" />
+                    <ArrowRight className="w-4 h-4 text-sky-500 group-hover:translate-x-1 group-hover:text-white transition-all duration-200" />
                   </Link>
                   
                   <Link
                     to="/kontak"
-                    className="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-semibold px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm"
+                    className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-white/40 hover:border-white text-white/90 hover:text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors duration-200 active:scale-[0.98]"
                   >
-                    <Compass className="w-4 h-4 text-cyan-300" />
                     <span>Hubungi Kami</span>
+                    <ArrowRight className="w-4 h-4 text-white/75 group-hover:translate-x-1 group-hover:text-white transition-all duration-200" />
                   </Link>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Slide Indicator Dots */}
-          <div className="flex items-center gap-2 pt-3.5 sm:pt-6 pb-1 sm:pb-2">
+          {/* Slide Indicator Dots (Hanya tampil di Mobile/Tablet, disembunyikan di Desktop) */}
+          <div className="flex lg:hidden items-center gap-2 pt-3.5 sm:pt-6 pb-1 sm:pb-2">
             {HERO_SLIDES.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrentSlide(i)}
                 className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                  i === currentSlide ? 'w-6 sm:w-8 bg-gold-400' : 'w-1.5 sm:w-2 bg-white/50 hover:bg-white/80'
+                  i === currentSlide ? 'w-6 sm:w-8 bg-sky-600' : 'w-1.5 sm:w-2 bg-white/50 hover:bg-white/80'
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
@@ -332,22 +336,22 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. VALUE PILLARS MARQUEE (Posisi presisi di dalam viewport desktop tanpa terpotong taskbar) */}
-        <div className="relative z-20 w-full overflow-hidden border-t border-white/10 bg-black/40 backdrop-blur-[4px] py-1.5 sm:py-2 shrink-0">
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+        {/* 2. VALUE PILLARS MARQUEE (Transparan dengan teks & icon putih) */}
+        <div className="relative z-20 w-full overflow-hidden border-t border-white/15 bg-transparent py-2.5 sm:py-3 shrink-0">
+          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_6%,white_94%,transparent)]">
             <div className="flex w-max animate-marquee-rtl items-center">
               {[...STRIP_PILLARS, ...STRIP_PILLARS, ...STRIP_PILLARS, ...STRIP_PILLARS].map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 px-3.5 sm:px-6 py-0.5 transition-opacity group cursor-default"
+                    className="flex items-center gap-2.5 px-4 sm:px-6 py-0.5 transition-opacity group cursor-default"
                   >
-                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0 stroke-[2] drop-shadow-sm group-hover:scale-110 transition-transform duration-150" />
-                    <span className="text-xs sm:text-sm font-medium text-white drop-shadow-sm tracking-wide whitespace-nowrap">
+                    <Icon className="w-4 h-4 text-white shrink-0 stroke-[2] drop-shadow-sm group-hover:scale-110 transition-transform duration-150" />
+                    <span className="text-xs sm:text-sm font-semibold text-white drop-shadow-sm tracking-wide whitespace-nowrap">
                       {item.title}
                     </span>
-                    <span className="text-white/40 ml-3.5 sm:ml-6 select-none">•</span>
+                    <span className="text-white/50 ml-4 sm:ml-6 select-none">•</span>
                   </div>
                 );
               })}
@@ -366,8 +370,8 @@ export const HomePage: React.FC = () => {
               {/* Frame Utama Kiri */}
               <div className="col-span-7 h-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                 <img
-                  src="/hero/hero2.webp"
-                  alt="Pendidikan Maritim Sovereign Blue Indonesia"
+                  src="/hero/hero1.png"
+                  alt="Sovereign Blue Foundation Indonesia"
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>
@@ -376,15 +380,15 @@ export const HomePage: React.FC = () => {
               <div className="col-span-5 h-full grid grid-rows-2 gap-3">
                 <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                   <img
-                    src="/hero/hero3.webp"
-                    alt="Ekonomi Biru Pesisir"
+                    src="/hero/hero2.png"
+                    alt="AI & Inovasi Digital Sovereign Blue Foundation"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100 group">
                   <img
-                    src="/hero/hero4.webp"
-                    alt="Konservasi Ekosistem Laut"
+                    src="/hero/hero5.png"
+                    alt="Konservasi, Pendidikan & Pariwisata Berkelanjutan"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -393,24 +397,29 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Kolom Informasi & Nilai Keunggulan */}
-          <div className="lg:col-span-7 space-y-6">
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.2]">
-              Membangun Kemandirian Maritim & <span className="text-sky-800">Menjaga Kedaulatan Laut</span>
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-3">
+              <span className="text-xs font-bold text-sky-800 uppercase tracking-widest">
+                {INDONESIA_CONTEXT.eyebrow}
+              </span>
+              <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.18]">
+              Menghubungkan Sains, Teknologi &amp; <span className="text-sky-800">Keberlanjutan Menuju 2045</span>
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Sovereign Blue Foundation berikhtiar mewujudkan kepulauan Indonesia yang berdaya secara ekonomi, berpendidikan tinggi, dan teguh merawat keanekaragaman hayati samudra melalui model ekowisata dan energi surya terpadu.
+              Berkedudukan di Jakarta, Sovereign Blue Foundation (SBF) berperan sebagai penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menciptakan solusi berbasis bukti yang dapat diukur dan direplikasi.
             </p>
-
-
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 to="/tentang-kami"
                 className="inline-flex items-center gap-2 bg-aurora-btn text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5 active:scale-95"
               >
-                <span>Baca Profil & Visi Misi</span>
-                <ArrowRight className="w-4 h-4 text-cyan-200" />
+                <span>Baca Profil &amp; Visi 2045</span>
+                <ArrowRight className="w-4 h-4 text-sky-200" />
               </Link>
             </div>
 
@@ -432,12 +441,12 @@ export const HomePage: React.FC = () => {
                 <span className="h-[2px] w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
-                Program Unggulan.
+                Program Utama The SBF.
               </h2>
             </div>
             <div className="max-w-md">
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                Sinergi pariwisata berkelanjutan, pendidikan maritim modern, hilirisasi ekonomi biru berbasis tenaga surya, dan restorasi ekosistem laut nusantara.
+                Integrasi kecerdasan buatan (AI), ketahanan pangan berkelanjutan, transisi energi hijau, serta konservasi, pendidikan, dan pariwisata regeneratif.
               </p>
             </div>
           </div>
@@ -678,6 +687,41 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 4B. PENDEKATAN STRATEGIS & ROADMAP 5 TAHUN (RINGKAS) */}
+      <section className="py-12 lg:py-16 bg-slate-50/70 border-t border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          
+          {/* Pendekatan Strategis (4 Pilar) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 space-y-2">
+              <div className="inline-flex items-center gap-3">
+                <span className="text-xs font-bold text-sky-800 uppercase tracking-widest">
+                  Metodologi Kami
+                </span>
+                <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Pendekatan Strategis The SBF
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Setiap inisiatif dirancang berbasis bukti dan melibatkan masyarakat lokal sebagai subjek pembangunan.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {STRATEGIC_APPROACHES.map((item, idx) => (
+                <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2 hover:border-sky-600/40 transition-colors">
+                  <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">0{idx + 1}</span>
+                  <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* 5. BERITA & CERITA MARITIM */}
       <section className="py-12 md:py-16 bg-slate-50/70 border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -816,7 +860,7 @@ export const HomePage: React.FC = () => {
                   to="/berita" 
                   className="text-xs text-sky-700 font-semibold hover:text-sky-800 inline-flex items-center gap-1 transition-colors"
                 >
-                  <span>Jelajahi seluruh kabar maritim</span>
+                  <span>Jelajahi seluruh kabar &amp; riset</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

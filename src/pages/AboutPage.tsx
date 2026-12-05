@@ -1,11 +1,16 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Play, ShieldCheck, FileText, CheckCircle2, UserCheck, 
-  BookOpen, HeartHandshake, Compass, MapPin, ArrowRight, X, ZoomIn,
-  ChevronLeft, ChevronRight
+  ArrowRight, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { SITE_INFO as FALLBACK_SITE_INFO } from '../data/siteData';
+import {
+  SITE_INFO as FALLBACK_SITE_INFO,
+  PROBLEM_POINTS,
+  STRATEGIC_SOLUTIONS,
+  VISION_MISSION,
+  STRATEGIC_APPROACHES,
+  SUSTAINABILITY_MODEL
+} from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
 
 export const AboutPage: React.FC = () => {
@@ -43,12 +48,15 @@ export const AboutPage: React.FC = () => {
             {/* Sisi Kiri: Main Editorial Headline + Subtext */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-5 max-w-2xl">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                  Menjaga Kedaulatan Laut & Kemandirian Maritim.
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
+                  Profil Yayasan &bull; Jakarta, Indonesia
+                </span>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+                  Advancing Intelligence, Resilience &amp; Sustainability.
                 </h1>
                 
-                <p className="text-lg sm:text-xl text-stone-600 leading-relaxed font-normal">
-                  Sovereign Blue Foundation didirikan untuk menghadirkan kedaulatan bahari, memajukan ekowisata berkelanjutan, memberdayakan ekonomi biru masyarakat pesisir, dan melestarikan ekosistem samudra nusantara.
+                <p className="text-base sm:text-lg text-stone-600 leading-relaxed font-normal">
+                  Sovereign Blue Foundation (SBF) adalah yayasan nirlaba yang berkedudukan di Jakarta, Indonesia, dirancang untuk mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan melalui riset, inovasi, pendidikan, serta kolaborasi lintas sektor.
                 </p>
               </div>
             </div>
@@ -68,18 +76,18 @@ export const AboutPage: React.FC = () => {
                         '21
                       </span>
                       <img 
-                        src="/hero/hero1.webp" 
-                        alt="Konservasi Laut & Kemaritiman Sovereign Blue" 
+                        src="/hero/hero1.png" 
+                        alt="Sovereign Blue Foundation Indonesia" 
                         className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                       />
                     </div>
 
                     {/* Teks Typography Grid: Pas di bawah foto kiri atas */}
                     <div className="space-y-2.5 pt-1 pr-1">
-                      <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900 leading-none">
-                        MARITIM<br />
-                        BERDAULAT<br />
-                        MANDIRI
+                      <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-slate-900 leading-none">
+                        INTELLIGENCE<br />
+                        RESILIENCE<br />
+                        SUSTAINABILITY
                       </h3>
                     </div>
                   </div>
@@ -89,8 +97,8 @@ export const AboutPage: React.FC = () => {
                     {/* Foto Kanan Atas: Busur Lingkaran 90 Derajat Kanan-Atas */}
                     <div className="relative aspect-[4/3] rounded-tr-[145px] overflow-hidden bg-stone-200 border border-stone-200/80 shadow-2xs group">
                       <img 
-                        src="/hero/hero2.webp" 
-                        alt="Pendidikan & Literasi Maritim Anak Pesisir" 
+                        src="/hero/hero2.png" 
+                        alt="AI & Inovasi Digital Sovereign Blue Foundation" 
                         className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                       />
                     </div>
@@ -98,8 +106,8 @@ export const AboutPage: React.FC = () => {
                     {/* Foto Kanan Tengah: Persegi Landscape */}
                     <div className="relative aspect-[4/3] rounded-md overflow-hidden bg-stone-200 border border-stone-200/80 shadow-2xs group">
                       <img 
-                        src="/hero/hero3.webp" 
-                        alt="Ekonomi Biru & Kemandirian Masyarakat Pesisir" 
+                        src="/hero/hero5.png" 
+                        alt="Konservasi, Pendidikan & Pariwisata Berkelanjutan" 
                         className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                       />
                     </div>
@@ -110,7 +118,7 @@ export const AboutPage: React.FC = () => {
                 {/* Teks Memanjang ke Samping di Bawah Grid Foto */}
                 <div className="pt-2.5 border-t border-stone-200/80 mt-1">
                   <p className="text-[11px] sm:text-xs uppercase font-bold tracking-wider text-stone-700 leading-snug">
-                    Membangun Kemandirian Maritim & Menjaga Kedaulatan Laut Nusantara.
+                    Menghubungkan Pariwisata, Pendidikan, dan Lingkungan untuk Masa Depan Indonesia yang Berkelanjutan.
                   </p>
                 </div>
 
@@ -167,23 +175,23 @@ export const AboutPage: React.FC = () => {
             {/* Header Card Biru */}
             <div className="border-b border-white/20 pb-4">
               <span className="text-[11px] uppercase tracking-widest text-sky-200 block font-medium">
-                Sambutan Pimpinan
+                Sambutan Pimpinan &amp; Mandat Lembaga
               </span>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight mt-1 drop-shadow-sm">
-                Membangun Kemandirian & Kedaulatan
+                Menjadikan Indonesia Global Living Laboratory
               </h3>
             </div>
 
             {/* Isi Teks Sambutan Lengkap */}
             <div className="space-y-4 text-sm sm:text-base text-white/95 leading-relaxed font-normal">
               <p>
-                Sovereign Blue Foundation didirikan atas keyakinan bahwa masa depan kejayaan Indonesia berakar pada kekuatan lautnya dan kemandirian masyarakat pulau-pulaunya.
+                Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).
               </p>
               <p>
-                Melalui sinergi empat pilar utama — ekowisata berbasis komunitas, pendidikan & literasi bahari modern bertenaga surya, kemandirian ekonomi biru, serta sains konservasi terumbu karang dan sabuk mangrove — kami berkomitmen mendampingi masyarakat pesisir kepulauan terluar agar berdaya mandiri dan berdaulat.
+                Berkedudukan di Jakarta, Sovereign Blue Foundation (SBF) hadir sebagai penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
               </p>
               <p className="font-semibold text-white pt-1">
-                Bersama Menjaga Laut, Merawat Masa Depan Bangsa.
+                Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.
               </p>
             </div>
 
@@ -202,10 +210,10 @@ export const AboutPage: React.FC = () => {
             {/* Sisi Kiri Atas: Headline Besar */}
             <div className="lg:col-span-5 space-y-4">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.1]">
-                Visi & Misi<br className="hidden sm:inline" /> Strategis
+                Visi 2045 &amp;<br className="hidden sm:inline" /> 7 Misi Strategis
               </h2>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-md pt-1">
-                Arah gerak kedaulatan maritim dan langkah konkret Sovereign Blue Foundation dalam mendampingi masyarakat kepulauan nusantara.
+                Arah gerak Sovereign Blue Foundation (SBF) untuk menghadirkan inovasi berbasis riset, teknologi, dan kolaborasi lintas sektor dari Indonesia ke dunia.
               </p>
             </div>
 
@@ -213,95 +221,150 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden space-y-4">
               <div className="border-b border-white/20 pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-sky-200 font-semibold">
-                  Visi Pokok Organisasi
+                  Visi 2045 Sovereign Blue Foundation
                 </span>
               </div>
 
               <blockquote className="text-base sm:text-lg md:text-xl font-medium leading-relaxed text-white/95">
-                “Mewujudkan kedaulatan maritim dan kemandirian masyarakat pesisir kepulauan Indonesia melalui sinergi ekowisata, pendidikan, ekonomi biru, dan konservasi laut berkelanjutan.”
+                “{VISION_MISSION.vision}”
               </blockquote>
             </div>
 
           </div>
 
-          {/* Bottom Row: 4 Kotak Pilar Misi Membentang Horizontal */}
+          {/* Bottom Row: 7 Kotak Misi Strategis */}
           <div className="space-y-6">
             <div className="border-b border-stone-200 pb-3 flex items-center justify-between">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
-                  Empat Misi Strategis Yayasan
+                  Tujuh Misi Strategis Yayasan
                 </span>
                 <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
               </div>
-              <span className="text-xs text-stone-700">01 — 04</span>
+              <span className="text-xs text-stone-700">01 — 07</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              
-              {/* Kotak Misi 1 */}
-              <div className="group bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-sky-700/40 transition-all duration-300 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                    <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold">Pilar I</span>
-                    <span className="text-xs text-stone-700">01</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {VISION_MISSION.missions.map((misi) => (
+                <div
+                  key={misi.number}
+                  className="group bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-sky-700/40 transition-all duration-300 flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between border-b border-stone-100 pb-2">
+                      <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold">Misi {misi.number}</span>
+                      <span className="text-xs text-stone-700">{misi.number}</span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug">
+                      {misi.title}
+                    </h4>
+                    <p className="text-xs text-stone-600 leading-relaxed font-normal">
+                      {misi.desc}
+                    </p>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug">
-                    Ekowisata Berbasis Komunitas
-                  </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed font-normal">
-                    Mengembangkan model pariwisata kepulauan terpadu berstandar GSTC yang menjunjung kearifan adat lokal.
-                  </p>
                 </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* MASALAH, SOLUSI, PENDEKATAN, ROADMAP & MODEL KEBERLANJUTAN */}
+      <section id="strategi" className="py-20 bg-stone-50/40 border-b border-stone-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+          {/* Masalah yang Dihadapi & Solusi Kami */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
+                Problem Points
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Masalah yang Dihadapi
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Lima tantangan utama nasional dan global yang menjadi fokus intervensi berbasis riset dan inovasi Sovereign Blue Foundation.
+              </p>
+              <div className="divide-y divide-stone-200 border-t border-b border-stone-200 pt-1">
+                {PROBLEM_POINTS.map((prob) => (
+                  <div key={prob.number} className="py-3.5 flex items-start gap-3.5">
+                    <span className="text-xs font-extrabold text-sky-800 pt-0.5">{prob.number}</span>
+                    <div>
+                      <h4 className="text-sm font-bold text-slate-900">{prob.title}</h4>
+                      <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">{prob.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
+                  Solusi Kami
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+                  The SBF Hadir Untuk:
+                </h2>
               </div>
 
-              {/* Kotak Misi 2 */}
-              <div className="group bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-sky-700/40 transition-all duration-300 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                    <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold">Pilar II</span>
-                    <span className="text-xs text-stone-700">02</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {STRATEGIC_SOLUTIONS.map((sol, idx) => (
+                  <div key={idx} className="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
+                    <h4 className="text-sm font-extrabold text-sky-900">{sol.title}</h4>
+                    <p className="text-xs text-stone-600 leading-relaxed">{sol.desc}</p>
+                    <ul className="space-y-1.5 pt-2 border-t border-stone-100 text-xs text-stone-700">
+                      {sol.points.map((pt, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug">
-                    Pendidikan & Literasi Maritim
-                  </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed font-normal">
-                    Menyediakan akses Learning Center bertenaga surya, kurikulum kelautan, dan beasiswa penuh anak nelayan 3T.
-                  </p>
-                </div>
+                ))}
               </div>
 
-              {/* Kotak Misi 3 */}
-              <div className="group bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-sky-700/40 transition-all duration-300 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                    <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold">Pilar III</span>
-                    <span className="text-xs text-stone-700">03</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug">
-                    Infrastruktur Ekonomi Biru
-                  </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed font-normal">
-                    Membangun rantai dingin bertenaga surya (Solar Cold Chain), hilirisasi rumput laut, dan garam artisanal mandiri.
-                  </p>
+              {/* Pendekatan Strategis */}
+              <div className="pt-4 space-y-3">
+                <h3 className="text-sm uppercase tracking-widest text-sky-900 font-extrabold">
+                  Pendekatan Strategis The SBF
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {STRATEGIC_APPROACHES.map((app, idx) => (
+                    <div key={idx} className="bg-white p-4 rounded-xl border border-stone-200/80 space-y-1">
+                      <h4 className="text-xs font-extrabold text-slate-900">{app.title}</h4>
+                      <p className="text-[11px] text-stone-600 leading-relaxed">{app.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
+            </div>
+          </div>
 
-              {/* Kotak Misi 4 */}
-              <div className="group bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-sky-700/40 transition-all duration-300 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                    <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold">Pilar IV</span>
-                    <span className="text-xs text-stone-700">04</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug">
-                    Sains Konservasi Kolaboratif
-                  </h4>
-                  <p className="text-xs text-stone-600 leading-relaxed font-normal">
-                    Restorasi karang spider reef, penanaman mangrove Blue Carbon, dan gerakan Zero-Plastic Islands bebas sampah.
-                  </p>
+          {/* Model Keberlanjutan */}
+          <div id="keberlanjutan" className="scroll-mt-24 pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 space-y-3">
+              <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
+                Sustainability Framework
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Model Keberlanjutan
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                {SUSTAINABILITY_MODEL.intro}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {SUSTAINABILITY_MODEL.pillars.map((pil, idx) => (
+                <div key={idx} className="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-2">
+                  <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">0{idx + 1}</span>
+                  <h4 className="text-sm font-extrabold text-slate-900">{pil.title}</h4>
+                  <p className="text-xs text-stone-600 leading-relaxed">{pil.desc}</p>
                 </div>
-              </div>
-
+              ))}
             </div>
           </div>
 
@@ -330,7 +393,7 @@ export const AboutPage: React.FC = () => {
 
             <div className="lg:col-span-5 space-y-4 lg:text-left">
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal">
-                Sinergi dewan pembina, dewan pengawas, dan dewan eksekutif dalam mengemban amanah kedaulatan maritim dan pemberdayaan masyarakat pesisir kepulauan.
+                Sinergi dewan pembina, dewan pengawas, dan dewan eksekutif dalam mengemban amanah riset, inovasi teknologi, dan pembangunan berkelanjutan menuju Visi Indonesia Emas 2045.
               </p>
               <div className="flex items-center gap-6 text-xs sm:text-sm font-semibold text-sky-800">
                 <span className="inline-flex items-center gap-1 hover:text-sky-950 transition-colors cursor-default">

@@ -29,29 +29,29 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-xs text-sky-200/80 leading-relaxed max-w-xl">
-              Sovereign Blue Foundation berkomitmen membangun kedaulatan wilayah pesisir dan pulau-pulau di Indonesia melalui program terintegrasi yang memberdayakan masyarakat lokal dan melestarikan ekosistem laut nusantara.
+              Sovereign Blue Foundation (SBF) adalah yayasan nirlaba di Jakarta yang mempercepat kemajuan ilmu pengetahuan, kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan menuju Indonesia Emas 2045.
             </p>
           </div>
 
           {/* Kolom 2: Kontak & Wilayah Kerja */}
           <div className="md:col-span-5 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-sky-900/50 pb-2">
-              Sekretariat & Wilayah Kerja
+              Sekretariat &amp; Pusat Koordinasi
             </h4>
             <ul className="space-y-2.5 text-xs text-sky-200/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                <span>Pulau Rote & Sekitarnya, Indonesia</span>
+                <span>Jakarta, Indonesia</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-sky-400 shrink-0" />
-                <a href="mailto:contact@sovereignblue.org" className="hover:text-white transition-colors">
-                  contact@sovereignblue.org
+                <a href={`mailto:${SITE_INFO.contacts.email}`} className="hover:text-white transition-colors">
+                  {SITE_INFO.contacts.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>+62 812-3456-7890</span>
+                <span>{SITE_INFO.contacts.phone}</span>
               </li>
             </ul>
           </div>
