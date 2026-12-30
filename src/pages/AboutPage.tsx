@@ -145,73 +145,63 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SAMBUTAN PIMPINAN & LEMBAGA — Editorial Split Clean (Gaya Poster Gambar 2) */}
-      <section id="sambutan" className="pt-8 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-stone-100/70 p-4 sm:p-6 lg:p-8 rounded-3xl border border-stone-200/90 shadow-2xs">
-          
-          {/* Kolom Kiri: Poster Profil Tokoh (4 Kolom - Full Height Sejajar dengan Kolom Kanan) */}
-          <div className="lg:col-span-4 flex">
-              {/* Foto Tokoh Full Frame */}
-              {((typeof SITE_INFO?.leadership?.pembina === 'object' && SITE_INFO?.leadership?.pembina?.image && !SITE_INFO.leadership.pembina.image.includes('unsplash.com'))) ? (
-                <div className="w-full rounded-3xl overflow-hidden bg-stone-900 border border-sky-900/50 shadow-md group relative min-h-[350px] lg:min-h-full">
-                  <img 
-                    src={SITE_INFO.leadership.pembina.image} 
-                    alt={typeof SITE_INFO?.leadership?.pembina === 'object' ? SITE_INFO?.leadership?.pembina?.name : SITE_INFO?.leadership?.pembina || 'Pembina Yayasan'} 
-                    className="w-full h-full object-cover object-top filter brightness-95 contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/40 to-transparent flex flex-col justify-end p-6 text-center">
-                    <p className="text-lg font-bold tracking-tight text-white drop-shadow-sm">
-                      {typeof SITE_INFO?.leadership?.pembina === 'object' ? SITE_INFO?.leadership?.pembina?.name : SITE_INFO?.leadership?.pembina}
-                    </p>
-                    <p className="text-xs text-sky-300 font-sans tracking-wide">
-                      {(typeof SITE_INFO?.leadership?.pembina === 'object' && SITE_INFO?.leadership?.pembina?.role) ? SITE_INFO.leadership.pembina.role : 'Pembina & Pendiri Yayasan'}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="w-full rounded-3xl overflow-hidden bg-sky-900/30 border border-sky-800/40 shadow-inner flex flex-col items-center justify-center p-8 text-center min-h-[350px] lg:min-h-full">
-                  <div className="w-20 h-20 rounded-full bg-sky-800/60 border border-sky-700/50 flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-sm">
-                    {((typeof SITE_INFO?.leadership?.pembina === 'object' ? SITE_INFO?.leadership?.pembina?.name : SITE_INFO?.leadership?.pembina) || 'U').charAt(0)}
-                  </div>
-                  <p className="text-xl font-bold tracking-tight text-sky-950">
-                    {typeof SITE_INFO?.leadership?.pembina === 'object' ? SITE_INFO?.leadership?.pembina?.name : SITE_INFO?.leadership?.pembina}
-                  </p>
-                  <p className="text-xs text-sky-700 font-medium tracking-wide mt-1">
-                    {(typeof SITE_INFO?.leadership?.pembina === 'object' && SITE_INFO?.leadership?.pembina?.role) ? SITE_INFO.leadership.pembina.role : 'Pembina & Pendiri Yayasan'}
-                  </p>
-                </div>
-              )}
-          </div>
-
-          {/* Kolom Kanan: Slab Biru Azure Memanjang ke Samping yang Berisi Teks Sambutan (8 Kolom) */}
-          <div className="lg:col-span-8 bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white rounded-3xl rounded-tr-[80px] rounded-bl-[80px] p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden border border-white/10 shadow-lg space-y-6">
+      {/* OUR PURPOSE AND MANDATE — Editorial Full-Width Card */}
+      <section id="purpose-mandate" className="pt-8 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-stone-100/70 p-4 sm:p-6 lg:p-8 rounded-3xl border border-stone-200/90 shadow-2xs">
+          <div className="bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white rounded-3xl rounded-tr-[80px] rounded-bl-[80px] p-6 sm:p-8 lg:p-10 relative overflow-hidden border border-white/10 shadow-lg space-y-8">
             
-            {/* Header Card Biru */}
-            <div className="border-b border-white/20 pb-4">
-              <span className="text-[11px] uppercase tracking-widest text-sky-200 block font-medium">
-                Sambutan Pimpinan &amp; Mandat Lembaga
+            {/* Header Section */}
+            <div className="border-b border-white/20 pb-5 max-w-3xl">
+              <span className="text-[11px] uppercase tracking-widest text-sky-200 block font-semibold">
+                Sovereign Blue Foundation
               </span>
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight mt-1 drop-shadow-sm">
-                Menjadikan Indonesia Global Living Laboratory
-              </h3>
-            </div>
-
-            {/* Isi Teks Sambutan Lengkap */}
-            <div className="space-y-4 text-sm sm:text-base text-white/95 leading-relaxed font-normal">
-              <p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-1.5 drop-shadow-sm">
+                Our Purpose and Mandate
+              </h2>
+              <p className="text-sm sm:text-base text-white/90 leading-relaxed mt-3">
                 Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).
               </p>
-              <p>
-                Berkedudukan di Jakarta, Sovereign Blue Foundation (SBF) hadir sebagai penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
-              </p>
-              <p className="text-xs sm:text-base font-semibold text-white pt-1">
+            </div>
+
+            {/* Dual Content: Purpose & Mandate */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {/* Purpose */}
+              <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-5 sm:p-6 space-y-3">
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-200 font-bold">
+                  <span className="w-2 h-2 rounded-full bg-sky-300" />
+                  Our Purpose
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                  Menjadikan Indonesia Global Living Laboratory
+                </h3>
+                <p className="text-sm text-white/90 leading-relaxed">
+                  Mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan berbasis riset dari Indonesia untuk dunia — mendorong terwujudnya masyarakat yang inklusif, tangguh, dan berdaya saing global menuju Indonesia Emas 2045.
+                </p>
+              </div>
+
+              {/* Mandate */}
+              <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-5 sm:p-6 space-y-3">
+                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-200 font-bold">
+                  <span className="w-2 h-2 rounded-full bg-sky-300" />
+                  Our Mandate
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                  Penghubung Kolaborasi Lintas Sektor
+                </h3>
+                <p className="text-sm text-white/90 leading-relaxed">
+                  Menjadi penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti, terukur, dan dapat direplikasi di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
+                </p>
+              </div>
+            </div>
+
+            {/* Footer Statement */}
+            <div className="pt-2 border-t border-white/15">
+              <p className="text-xs sm:text-sm font-semibold text-sky-100 tracking-wide">
                 Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.
               </p>
             </div>
 
           </div>
-
         </div>
       </section>
 
