@@ -289,15 +289,15 @@ export const HomePage: React.FC = () => {
                   <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0" />
                 </linearGradient>
               </defs>
-              {/* Lapisan luar transparan lembut untuk transisi menyatu ke gambar */}
+              {/* Lapisan luar transparan lembut — atas & bawah melengkung simetris ke kanan */}
               <path
-                d="M-40,-40 L790,-40 C750,270 870,610 1280,940 L-40,940 Z"
+                d="M-40,-40 L1280,-40 C860,180 760,340 760,450 C760,560 860,720 1280,940 L-40,940 Z"
                 fill={`url(#hero-curve-soft-${index})`}
                 filter={`url(#hero-blur-soft-${index})`}
               />
-              {/* Lapisan utama putih melengkung memanjang ke kanan di bagian bawah */}
+              {/* Lapisan utama putih melengkung — atas & bawah memanjang ke kanan */}
               <path
-                d="M-30,-30 L720,-30 C680,290 800,630 1180,930 L-30,930 Z"
+                d="M-30,-30 L1180,-30 C790,185 680,340 680,450 C680,560 790,715 1180,930 L-30,930 Z"
                 fill={`url(#hero-curve-main-${index})`}
                 filter={`url(#hero-blur-main-${index})`}
               />
