@@ -472,7 +472,7 @@ export const ContactPage: React.FC = () => {
 
           <div className="rounded-xl overflow-hidden border border-stone-300/80 h-[380px] sm:h-[440px] w-full bg-stone-200">
             <iframe
-              title="Peta Lokasi Sovereign Blue Foundation Jakarta"
+              title={isEn ? 'Sovereign Blue Foundation Jakarta Location Map' : 'Peta Lokasi Sovereign Blue Foundation Jakarta'}
               src={`https://maps.google.com/maps?q=Jakarta,Indonesia&t=&z=12&ie=UTF8&iwloc=&output=embed`}
               width="100%"
               height="100%"

@@ -192,8 +192,8 @@ export const NewsDetailPage: React.FC = () => {
                   href={waShareUrl}
                   target="_blank" 
                   rel="noopener noreferrer"
-                  aria-label="Bagikan ke WhatsApp"
-                  title="Bagikan ke WhatsApp"
+                  aria-label={isEn ? 'Share to WhatsApp' : 'Bagikan ke WhatsApp'}
+                  title={isEn ? 'Share to WhatsApp' : 'Bagikan ke WhatsApp'}
                   className="w-10 h-10 rounded-full border border-slate-200/90 bg-white flex items-center justify-center text-slate-600 hover:text-sky-700 hover:border-sky-600 hover:bg-sky-50/60 active:scale-[0.96] transition-all shadow-xs"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -206,8 +206,8 @@ export const NewsDetailPage: React.FC = () => {
                   href={fbShareUrl}
                   target="_blank" 
                   rel="noopener noreferrer"
-                  aria-label="Bagikan ke Facebook"
-                  title="Bagikan ke Facebook"
+                  aria-label={isEn ? 'Share to Facebook' : 'Bagikan ke Facebook'}
+                  title={isEn ? 'Share to Facebook' : 'Bagikan ke Facebook'}
                   className="w-10 h-10 rounded-full border border-slate-200/90 bg-white flex items-center justify-center text-slate-600 hover:text-sky-700 hover:border-sky-600 hover:bg-sky-50/60 active:scale-[0.96] transition-all shadow-xs"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -222,8 +222,8 @@ export const NewsDetailPage: React.FC = () => {
                     handleCopyLink();
                     window.open('https://instagram.com', '_blank');
                   }}
-                  aria-label="Bagikan ke Instagram"
-                  title="Buka Instagram (Link disalin otomatis)"
+                  aria-label={isEn ? 'Share to Instagram' : 'Bagikan ke Instagram'}
+                  title={isEn ? 'Open Instagram (Link copied automatically)' : 'Buka Instagram (Link disalin otomatis)'}
                   className="w-10 h-10 rounded-full border border-slate-200/90 bg-white flex items-center justify-center text-slate-600 hover:text-sky-700 hover:border-sky-600 hover:bg-sky-50/60 active:scale-[0.96] transition-all shadow-xs"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -235,8 +235,8 @@ export const NewsDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  aria-label="Salin Tautan"
-                  title="Salin Link Berita"
+                  aria-label={isEn ? 'Copy Link' : 'Salin Tautan'}
+                  title={isEn ? 'Copy Article Link' : 'Salin Link Berita'}
                   className="w-10 h-10 rounded-full border border-slate-200/90 bg-white flex items-center justify-center text-slate-600 hover:text-sky-700 hover:border-sky-600 hover:bg-sky-50/60 active:scale-[0.96] transition-all shadow-xs relative"
                 >
                   {copied ? (

@@ -334,7 +334,7 @@ export const AboutPage: React.FC = () => {
                           <div className="flex items-center gap-2">
                             <span className="text-lg font-bold text-white">{misi.number}.</span>
                             <span className="text-[11px] tracking-wider uppercase text-sky-200 font-semibold">
-                              Misi Strategis {misi.number}
+                              {isEn ? `Strategic Mission ${misi.number}` : `Misi Strategis ${misi.number}`}
                             </span>
                           </div>
                           <IconComp className="w-4 h-4 text-white stroke-[1.75]" />
@@ -400,7 +400,7 @@ export const AboutPage: React.FC = () => {
                       <div className="flex items-center gap-2 min-w-0">
                         <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-sky-200' : 'text-sky-700'}`} />
                         <span className={`text-xs font-bold shrink-0 ${isSelected ? 'text-sky-200' : 'text-sky-800'}`}>
-                          Misi {misi.number}
+                          {isEn ? `Mission ${misi.number}` : `Misi ${misi.number}`}
                         </span>
                         <span className={`text-xs font-bold truncate ${isSelected ? 'text-white' : 'text-slate-900'}`}>
                           — {misi.title}
@@ -524,7 +524,7 @@ export const AboutPage: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <span className="text-lg font-bold text-white">{num}.</span>
                               <span className="text-[11px] tracking-wider uppercase text-sky-200 font-semibold">
-                                Solusi Strategis {num}
+                                {isEn ? `Strategic Solution ${num}` : `Solusi Strategis ${num}`}
                               </span>
                             </div>
                             <IconComp className="w-4 h-4 text-white stroke-[1.75]" />
@@ -599,7 +599,7 @@ export const AboutPage: React.FC = () => {
                         <div className="flex items-center gap-2 min-w-0">
                           <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-sky-200' : 'text-sky-700'}`} />
                           <span className={`text-xs font-bold shrink-0 ${isSelected ? 'text-sky-200' : 'text-sky-800'}`}>
-                            Solusi {num}
+                            {isEn ? `Solution ${num}` : `Solusi ${num}`}
                           </span>
                           <span className={`text-xs font-bold truncate ${isSelected ? 'text-white' : 'text-slate-900'}`}>
                             — {sol.title}

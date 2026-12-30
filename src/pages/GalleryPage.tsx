@@ -284,10 +284,12 @@ export const GalleryPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-stone-900">
-                  Dokumentasi Lainnya
+                  {isEn ? 'More Documentation' : 'Dokumentasi Lainnya'}
                 </h3>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Menampilkan {currentRemainingPageItems.length} dari {remainingGallery.length} foto dokumentasi
+                  {isEn
+                    ? `Showing ${currentRemainingPageItems.length} of ${remainingGallery.length} documentation photos`
+                    : `Menampilkan ${currentRemainingPageItems.length} dari ${remainingGallery.length} foto dokumentasi`}
                 </p>
               </div>
             </div>
@@ -345,7 +347,7 @@ export const GalleryPage: React.FC = () => {
                 </button>
 
                 <span className="text-xs text-slate-400 font-normal">
-                  Halaman {currentPage} dari {totalPages}
+                  {isEn ? `Page ${currentPage} of ${totalPages}` : `Halaman ${currentPage} dari ${totalPages}`}
                 </span>
 
                 <button
@@ -389,7 +391,7 @@ export const GalleryPage: React.FC = () => {
             <button
               onClick={() => setActiveIndex(null)}
               className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white transition-all"
-              aria-label="Tutup"
+              aria-label={isEn ? 'Close' : 'Tutup'}
             >
               <X className="w-5 h-5" />
             </button>

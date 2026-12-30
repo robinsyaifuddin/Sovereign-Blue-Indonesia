@@ -104,7 +104,7 @@ export const NewsPage: React.FC = () => {
                   {currentSlide.category}
                 </span>
                 <span className="text-sky-300 text-xs font-semibold tracking-wide">
-                  {currentSlide.subCategory || "Kabar Pilihan"}
+                  {currentSlide.subCategory || (isEn ? 'Featured News' : 'Kabar Pilihan')}
                 </span>
               </div>
 
@@ -150,7 +150,7 @@ export const NewsPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></div>
                   <h3 className="font-bold text-sm tracking-wide text-slate-900 uppercase">
-                    Postingan Terbaru
+                    {isEn ? 'Latest Posts' : 'Postingan Terbaru'}
                   </h3>
                 </div>
               </div>
@@ -209,7 +209,7 @@ export const NewsPage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="w-1.5 h-4 bg-sky-600 rounded-full"></div>
                 <h3 className="text-lg font-bold text-slate-900 tracking-tight">
-                  Kabar Terhangat
+                  {isEn ? 'Trending News' : 'Kabar Terhangat'}
                 </h3>
               </div>
             </div>

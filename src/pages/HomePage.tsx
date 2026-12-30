@@ -774,7 +774,7 @@ export const HomePage: React.FC = () => {
                     {currentNewsSlide.category}
                   </span>
                   <span className="text-sky-300 text-[11px] font-semibold tracking-wide">
-                    {currentNewsSlide.subCategory || "Kabar Pilihan"}
+                    {currentNewsSlide.subCategory || (isEn ? 'Featured News' : 'Kabar Pilihan')}
                   </span>
                 </div>
 
@@ -792,7 +792,7 @@ export const HomePage: React.FC = () => {
                     to={`/berita/${currentNewsSlide.slug || createSlug(currentNewsSlide.title)}`}
                     className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-500 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm active:scale-[0.98]"
                   >
-                    <span>Baca Selengkapnya</span>
+                    <span>{isEn ? 'Read More' : 'Baca Selengkapnya'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
 
@@ -822,7 +822,7 @@ export const HomePage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></div>
                     <h3 className="font-bold text-xs tracking-wide text-slate-900 uppercase">
-                      Postingan Terbaru
+                      {isEn ? 'Latest Posts' : 'Postingan Terbaru'}
                     </h3>
                   </div>
                   <Link 
@@ -905,7 +905,7 @@ export const HomePage: React.FC = () => {
                 {/* Accent mini header dengan tombol Jelajahi Galeri di kanan atas */}
                 <div className="flex items-center justify-between pb-1.5 border-b border-sky-900/10">
                   <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-900/80">
-                    Dokumentasi
+                    {isEn ? 'Documentation' : 'Dokumentasi'}
                   </span>
                   <Link
                     to="/galeri"
@@ -1049,13 +1049,13 @@ export const HomePage: React.FC = () => {
           {/* Top Bar: close button */}
           <div className="w-full max-w-xl flex items-center justify-between pb-3 px-1 text-white">
             <span className="text-xs sm:text-sm font-semibold tracking-wide text-white/80">
-              {previewModal.category || "Dokumentasi"}
+              {previewModal.category || (isEn ? 'Documentation' : 'Dokumentasi')}
             </span>
 
             <button
               onClick={() => setPreviewModal(null)}
               className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white transition-all active:scale-95"
-              aria-label="Tutup"
+              aria-label={isEn ? 'Close' : 'Tutup'}
             >
               <X className="w-5 h-5" />
             </button>
@@ -1081,7 +1081,7 @@ export const HomePage: React.FC = () => {
                   className="absolute top-3 right-3 bg-black/60 hover:bg-sky-800 text-white backdrop-blur-md px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
                   onClick={() => setPreviewModal(null)}
                 >
-                  <span>Buka di Galeri</span>
+                  <span>{isEn ? 'Open in Gallery' : 'Buka di Galeri'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               )}
