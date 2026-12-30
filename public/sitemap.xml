@@ -1,78 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
+
   <!-- Beranda Utama -->
   <url>
-    <loc>https://almursyidtanggamus.web.id/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://sovereignblue.web.id/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://almursyidtanggamus.web.id/logo.png</image:loc>
-      <image:title>Logo Sovereign Blue Indonesia</image:title>
-      <image:caption>Sovereign Blue Indonesia</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://almursyidtanggamus.web.id/og-banner.jpg</image:loc>
-      <image:title>Sovereign Blue Indonesia</image:title>
+      <image:loc>https://sovereignblue.web.id/logo.webp</image:loc>
+      <image:title>Logo Sovereign Blue Foundation Indonesia</image:title>
+      <image:caption>Sovereign Blue Foundation (SBF) — Advancing Intelligence, Resilience &amp; Sustainability</image:caption>
     </image:image>
   </url>
 
-  <!-- Profil & Tentang Kami -->
+  <!-- Tentang Kami (Our Purpose and Mandate, Visi 2045, Misi, Struktur Pengurus) -->
   <url>
-    <loc>https://almursyidtanggamus.web.id/#/tentang-kami</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Program Pendidikan -->
-  <url>
-    <loc>https://almursyidtanggamus.web.id/#/program</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Fasilitas Pesantren (Pencarian Fasilitas) -->
-  <url>
-    <loc>https://almursyidtanggamus.web.id/#/fasilitas</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Galeri Kegiatan & Dokumentasi -->
-  <url>
-    <loc>https://almursyidtanggamus.web.id/#/galeri</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Berita, Artikel & Informasi Santri -->
-  <url>
-    <loc>https://almursyidtanggamus.web.id/#/berita</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- PPDB (Penerimaan Santri Baru) -->
-  <url>
-    <loc>https://almursyidtanggamus.web.id/#/ppdb</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://sovereignblue.web.id/tentang-kami</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
-  <!-- Kontak & Lokasi Pesantren -->
+  <!-- Program Strategis -->
   <url>
-    <loc>https://almursyidtanggamus.web.id/#/kontak</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://sovereignblue.web.id/program</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/programs/ai-digital</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/programs/food-security</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/programs/green-energy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/programs/conservation-tourism</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Galeri & Dokumentasi -->
+  <url>
+    <loc>https://sovereignblue.web.id/galeri</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Berita & Artikel -->
+  <url>
+    <loc>https://sovereignblue.web.id/berita</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/berita/pembentukan-ai-sustainability-research-hub-jakarta</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/berita/ai-academy-latihan-literasi-ai-dan-keberlanjutan</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/berita/program-smart-farming-dan-ketahanan-pangan-berkelanjutan</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/berita/demonstrasi-energi-hijau-berbasis-komunitas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sovereignblue.web.id/berita/pariwisata-regeneratif-dan-konservasi-ekosistem-berbasis-sains</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Kontak & Kolaborasi -->
+  <url>
+    <loc>https://sovereignblue.web.id/kontak</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
 </urlset>

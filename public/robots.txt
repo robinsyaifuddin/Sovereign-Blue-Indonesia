@@ -1,9 +1,33 @@
 User-agent: *
 Allow: /
-
-# Disallow admin or private paths
 Disallow: /admin
 Disallow: /api/
 
-# Sitemap location
-Sitemap: https://almursyidtanggamus.web.id/sitemap.xml
+# Search & AI Answer Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Sitemap & AI Knowledge Index
+Sitemap: https://sovereignblue.web.id/sitemap.xml
