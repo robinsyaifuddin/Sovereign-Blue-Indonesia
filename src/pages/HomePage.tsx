@@ -258,7 +258,7 @@ export const HomePage: React.FC = () => {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.90) 28%, rgba(240, 249, 255, 0.45) 48%, rgba(255, 255, 255, 0) 64%)'
+                background: 'linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 34%, rgba(240, 249, 255, 0.52) 56%, rgba(255, 255, 255, 0) 74%)'
               }}
             />
             {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
