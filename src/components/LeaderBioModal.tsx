@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { X, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export interface LeaderProfile {
@@ -136,64 +136,22 @@ export const LeaderBioModal: React.FC<LeaderBioModalProps> = ({ leader, onClose 
               <div className="absolute inset-0 bg-gradient-to-t from-[#03203c]/60 via-transparent to-transparent pointer-events-none" />
             </div>
 
-            <div className="flex-1 md:flex-none space-y-2 md:space-y-2.5 pr-7 md:pr-0">
-              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-widest text-sky-200 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full font-bold">
-                <Sparkles className="w-3 h-3 shrink-0" />
-                {leader.group}
-              </span>
-
-              {/* Visible name & role summary on mobile next to portrait */}
-              <div className="md:hidden space-y-1">
-                <p className="text-base sm:text-lg font-extrabold text-white leading-snug">
-                  {leader.name}
-                </p>
-                <p className="text-xs text-sky-200 font-semibold leading-snug">
-                  {leader.role}
-                </p>
-              </div>
-
-              {/* Focus tags */}
-              <div className="hidden md:flex flex-wrap gap-1.5 pt-1">
-                {leader.focusAreas.map((area, i) => (
-                  <span
-                    key={i}
-                    className="text-[11px] font-medium text-sky-100 bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg"
-                  >
-                    {area}
-                  </span>
-                ))}
-              </div>
+            <div className="flex-1 md:flex-none space-y-1 pr-7 md:pr-0 md:text-center">
+              <h1
+                id={titleId}
+                className="text-base sm:text-lg font-extrabold text-white leading-snug"
+              >
+                {leader.name}
+              </h1>
+              <p className="text-xs text-sky-200 font-semibold leading-snug">
+                {leader.role}
+              </p>
             </div>
           </div>
 
           {/* Right / Bottom Column: Scrollable Biography Content */}
-          <div className="md:col-span-7 p-5 sm:p-6 md:p-8 overflow-y-auto flex flex-col justify-between gap-5">
+          <div className="md:col-span-7 p-5 sm:p-6 md:px-8 md:pb-8 md:pt-14 overflow-y-auto flex flex-col justify-between gap-5">
             <div className="space-y-5">
-              {/* Heading (accessible title referenced by aria-labelledby) */}
-              <div className="border-b border-stone-200/80 pb-4 md:pr-8">
-                <span className="text-[11px] uppercase tracking-widest text-sky-800 font-bold block">
-                  {leader.role}
-                </span>
-                <h1
-                  id={titleId}
-                  className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug mt-1"
-                >
-                  {leader.name}
-                </h1>
-              </div>
-
-              {/* Mobile-only Focus Tags */}
-              <div className="flex md:hidden flex-wrap gap-1.5">
-                {leader.focusAreas.map((area, i) => (
-                  <span
-                    key={i}
-                    className="text-[11px] font-semibold text-sky-900 bg-sky-50 border border-sky-200/70 px-2.5 py-1 rounded-lg"
-                  >
-                    {area}
-                  </span>
-                ))}
-              </div>
-
               {/* Biography Paragraphs */}
               <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
                 {leader.bio.map((paragraph, i) => (
