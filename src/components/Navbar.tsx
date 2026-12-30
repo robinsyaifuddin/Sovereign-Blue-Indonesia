@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Menu, X, ArrowRight, ChevronDown, Globe
+  Menu, X, ArrowRight, ChevronDown
 } from 'lucide-react';
 import { SITE_INFO as FALLBACK_SITE_INFO, NAV_LINKS } from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
@@ -42,37 +42,31 @@ export const Navbar: React.FC = () => {
 
   const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => (
     <div
-      className={`inline-flex items-center rounded-full border border-sky-200/90 bg-sky-50/80 p-0.5 ${
-        compact ? 'text-[11px]' : 'text-xs'
-      }`}
+      className={`inline-flex items-center gap-1.5 ${compact ? 'text-[11px]' : 'text-xs'}`}
       role="group"
       aria-label={isEn ? 'Select language' : 'Pilih bahasa'}
     >
-      <Globe className={`text-sky-700 shrink-0 ${compact ? 'w-3 h-3 ml-1.5 mr-0.5' : 'w-3.5 h-3.5 ml-2 mr-1'}`} />
       <button
         type="button"
         onClick={() => setLang('id')}
         aria-pressed={lang === 'id'}
-        className={`rounded-full font-bold transition-all cursor-pointer ${
-          compact ? 'px-2 py-0.5' : 'px-2.5 py-1'
-        } ${
+        className={`transition-colors cursor-pointer ${
           lang === 'id'
-            ? 'bg-[#07325b] text-white shadow-2xs'
-            : 'text-slate-600 hover:text-[#07325b]'
+            ? 'text-[#07325b] font-extrabold'
+            : 'text-slate-400 hover:text-[#07325b] font-medium'
         }`}
       >
         ID
       </button>
+      <span className="text-slate-300 select-none" aria-hidden="true">|</span>
       <button
         type="button"
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
-        className={`rounded-full font-bold transition-all cursor-pointer ${
-          compact ? 'px-2 py-0.5' : 'px-2.5 py-1'
-        } ${
+        className={`transition-colors cursor-pointer ${
           lang === 'en'
-            ? 'bg-[#07325b] text-white shadow-2xs'
-            : 'text-slate-600 hover:text-[#07325b]'
+            ? 'text-[#07325b] font-extrabold'
+            : 'text-slate-400 hover:text-[#07325b] font-medium'
         }`}
       >
         EN
