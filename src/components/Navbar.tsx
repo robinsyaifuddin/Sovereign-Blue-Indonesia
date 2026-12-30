@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
 
   const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => (
     <div
-      className={`inline-flex items-center gap-1.5 ${compact ? 'text-[11px]' : 'text-xs'}`}
+      className={`inline-flex items-center leading-none ${compact ? 'text-[13px] gap-2' : 'text-sm gap-2'}`}
       role="group"
       aria-label={isEn ? 'Select language' : 'Pilih bahasa'}
     >
