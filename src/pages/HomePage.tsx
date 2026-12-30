@@ -237,98 +237,109 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-0 w-full overflow-x-hidden bg-white text-slate-800">
       
-      {/* 1. HERO SLIDER SECTION + VALUE PILLARS MARQUEE */}
-      <section className="relative w-full h-[100svh] max-h-[900px] min-h-[540px] sm:min-h-[600px] bg-[#03203c] overflow-hidden flex flex-col justify-between">
+      {/* 1. HERO SLIDER SECTION + VALUE PILLARS MARQUEE (Dominan Putih Gradasi & Aksen Biru Modern) */}
+      <section className="relative w-full h-[100svh] max-h-[900px] min-h-[580px] sm:min-h-[620px] bg-white border-b border-sky-100 overflow-hidden flex flex-col justify-between">
         {/* Background Slider Images */}
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-[2800ms] ease-in-out ${
+            className={`absolute inset-0 transition-opacity duration-[2200ms] ease-in-out ${
               index === currentSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
           >
             <img
               src={slide.image}
               alt={slide.title}
-              className={`w-full h-full object-cover object-center transform transition-transform duration-[11000ms] ease-out ${
+              className={`w-full h-full object-cover object-right transform transition-transform duration-[11000ms] ease-out ${
                 index === currentSlide ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Gradasi Elegan: Hitam Pekat & Emerald Halus di Kiri ke Transparan di Kanan */}
+            {/* Gradasi Dominan Putih Bersih ke Transparan Biru Muda di Kanan */}
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(90deg, rgba(7, 12, 9, 0.98) 0%, rgba(6, 28, 20, 0.90) 38%, rgba(6, 28, 20, 0.45) 72%, rgba(7, 12, 9, 0.15) 100%)'
+                background: 'linear-gradient(95deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.96) 40%, rgba(240, 249, 255, 0.72) 70%, rgba(224, 242, 254, 0.28) 100%)'
               }}
             />
-            {/* Gradasi atas halus agar teks navbar putih tetap tajam & terbaca */}
+            {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
             <div 
               className="absolute inset-x-0 top-0 h-32 pointer-events-none"
               style={{
-                background: 'linear-gradient(to bottom, rgba(7, 12, 9, 0.6) 0%, rgba(7, 12, 9, 0.2) 55%, transparent 100%)'
+                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.6) 55%, transparent 100%)'
               }}
             />
-            {/* Penyeimbang bayangan bawah untuk perangkat mobile */}
+            {/* Penyeimbang gradasi putih pada perangkat mobile agar teks tetap tajam */}
             <div 
               className="absolute inset-0 pointer-events-none sm:hidden"
               style={{
-                background: 'linear-gradient(to top, rgba(7, 12, 9, 0.95) 0%, rgba(7, 12, 9, 0.4) 40%, transparent 80%)'
+                background: 'linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.85) 55%, rgba(240, 249, 255, 0.45) 100%)'
               }}
             />
           </div>
         ))}
 
         {/* Content Container (Editorial Alignment) */}
-        <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-16 pb-2 sm:pt-20 sm:pb-0">
-          <div className="max-w-4xl relative min-h-[260px] sm:min-h-[270px] lg:min-h-[280px]">
+        <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-20 pb-4 sm:pt-24 sm:pb-2">
+          <div className="max-w-3xl relative min-h-[290px] sm:min-h-[310px] lg:min-h-[330px]">
             {HERO_SLIDES.map((slide, index) => (
               <div
                 key={index}
-                className={`transition-all duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)] space-y-3.5 sm:space-y-4 lg:space-y-5 ${
+                className={`transition-all duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] space-y-4 sm:space-y-5 ${
                   index === currentSlide
-                    ? 'opacity-100 translate-y-0 delay-500 relative pointer-events-auto'
+                    ? 'opacity-100 translate-y-0 delay-300 relative pointer-events-auto'
                     : 'opacity-0 translate-y-3 absolute inset-0 pointer-events-none'
                 }`}
               >
-                {/* Heading Modern Lebih Besar & Berbobot */}
-                <h1 className="text-[36px] sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[70px] font-extrabold tracking-tight text-white drop-shadow-md leading-[1.08] max-w-3xl">
+                {/* Badge Eyebrow Biru Clean */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50/95 border border-sky-200/80 text-sky-800 shadow-2xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                    {slide.badge}
+                  </span>
+                </div>
+
+                {/* Heading Modern Biru Tua Sovereign Blue */}
+                <h1 className="text-[32px] sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-extrabold tracking-tight text-[#03203c] leading-[1.09] max-w-3xl">
                   {slide.title}
                 </h1>
 
-                <p className="text-[15px] sm:text-lg lg:text-xl text-stone-200/90 leading-relaxed max-w-2xl font-normal drop-shadow-sm">
+                <p className="text-[14px] sm:text-lg lg:text-xl text-[#07325b]/80 leading-relaxed max-w-2xl font-normal">
                   {slide.subtitle}
                 </p>
 
-                {/* Action Links: Tanpa Shape, Garis Bawah + Icon Panah ke Samping */}
-                <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-2 sm:pt-3">
+                {/* Action Buttons Modern Biru */}
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
                   <Link
                     to="/program"
-                    className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-sky-600 hover:border-white text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors duration-200 active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#03203c] via-[#07325b] to-[#0284c7] hover:from-[#07325b] hover:to-[#0369a1] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
                   >
                     <span>Pelajari Program</span>
-                    <ArrowRight className="w-4 h-4 text-sky-500 group-hover:translate-x-1 group-hover:text-white transition-all duration-200" />
+                    <ArrowRight className="w-4 h-4 text-sky-200 group-hover:translate-x-1 transition-transform duration-200" />
                   </Link>
                   
                   <Link
                     to="/kontak"
-                    className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-white/40 hover:border-white text-white/90 hover:text-white font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors duration-200 active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/90 hover:bg-sky-50 border border-sky-200 hover:border-sky-400 text-[#07325b] font-semibold text-xs sm:text-sm tracking-wide shadow-2xs transition-all duration-200 active:scale-[0.98]"
                   >
                     <span>Hubungi Kami</span>
-                    <ArrowRight className="w-4 h-4 text-white/75 group-hover:translate-x-1 group-hover:text-white transition-all duration-200" />
+                    <ArrowRight className="w-4 h-4 text-sky-600 group-hover:translate-x-1 transition-transform duration-200" />
                   </Link>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Slide Indicator Dots (Hanya tampil di Mobile/Tablet, disembunyikan di Desktop) */}
-          <div className="flex lg:hidden items-center gap-2 pt-3.5 sm:pt-6 pb-1 sm:pb-2">
+          {/* Slide Indicator Dots */}
+          <div className="flex items-center gap-2 pt-5 sm:pt-8 pb-1 sm:pb-2">
             {HERO_SLIDES.map((_, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => setCurrentSlide(i)}
-                className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                  i === currentSlide ? 'w-6 sm:w-8 bg-sky-600' : 'w-1.5 sm:w-2 bg-white/50 hover:bg-white/80'
+                className={`h-1.5 sm:h-2 rounded-full transition-all cursor-pointer ${
+                  i === currentSlide
+                    ? 'w-7 sm:w-9 bg-[#0284c7]'
+                    : 'w-2 sm:w-2.5 bg-sky-200 hover:bg-sky-400'
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
@@ -336,9 +347,9 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. VALUE PILLARS MARQUEE (Transparan dengan teks & icon putih) */}
-        <div className="relative z-20 w-full overflow-hidden border-t border-white/15 bg-transparent py-2.5 sm:py-3 shrink-0">
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_6%,white_94%,transparent)]">
+        {/* 2. VALUE PILLARS MARQUEE (Frosted White dengan teks & icon biru) */}
+        <div className="relative z-20 w-full overflow-hidden border-t border-sky-100 bg-white/85 backdrop-blur-md py-3 sm:py-3.5 shrink-0">
+          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
             <div className="flex w-max animate-marquee-rtl items-center">
               {[...STRIP_PILLARS, ...STRIP_PILLARS, ...STRIP_PILLARS, ...STRIP_PILLARS].map((item, idx) => {
                 const Icon = item.icon;
@@ -347,11 +358,11 @@ export const HomePage: React.FC = () => {
                     key={idx}
                     className="flex items-center gap-2.5 px-4 sm:px-6 py-0.5 transition-opacity group cursor-default"
                   >
-                    <Icon className="w-4 h-4 text-white shrink-0 stroke-[2] drop-shadow-sm group-hover:scale-110 transition-transform duration-150" />
-                    <span className="text-xs sm:text-sm font-semibold text-white drop-shadow-sm tracking-wide whitespace-nowrap">
+                    <Icon className="w-4 h-4 text-[#0284c7] shrink-0 stroke-[2] group-hover:scale-110 transition-transform duration-150" />
+                    <span className="text-xs sm:text-sm font-semibold text-[#07325b] tracking-wide whitespace-nowrap">
                       {item.title}
                     </span>
-                    <span className="text-white/50 ml-4 sm:ml-6 select-none">•</span>
+                    <span className="text-sky-300 ml-4 sm:ml-6 select-none">•</span>
                   </div>
                 );
               })}

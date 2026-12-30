@@ -24,15 +24,16 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isTransparent = isHome && !isScrolled && !mobileMenuOpen;
+  const isTopHome = isHome && !isScrolled && !mobileMenuOpen;
+  const isTransparent = false;
 
   return (
     <header
       className={`${
         isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
       } z-50 w-full transition-all duration-300 ${
-        isTransparent
-          ? 'bg-transparent border-b border-transparent'
+        isTopHome
+          ? 'bg-white/80 backdrop-blur-sm border-b border-transparent'
           : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs'
       }`}
     >
