@@ -254,13 +254,43 @@ export const HomePage: React.FC = () => {
                 index === currentSlide ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Gradasi Dominan Putih Terfokus di Setengah Kiri agar Gambar Lebih Tampak di Kanan */}
+            {/* Gradasi Dasar Halus Sedikit Lebih ke Kanan untuk Kedalaman */}
             <div 
-              className="absolute inset-0 pointer-events-none"
+              className="absolute inset-0 pointer-events-none hidden sm:block"
               style={{
-                background: 'linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 34%, rgba(240, 249, 255, 0.52) 56%, rgba(255, 255, 255, 0) 74%)'
+                background: 'linear-gradient(108deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 38%, rgba(240, 249, 255, 0.32) 64%, rgba(255, 255, 255, 0) 84%)'
               }}
             />
+            {/* Bentuk Melengkung Putih Modern (Bagian Bawah Lebih Memanjang ke Kanan) */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none hidden sm:block"
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id={`hero-curve-soft-${index}`} x1="0%" y1="0%" x2="100%" y2="10%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
+                  <stop offset="70%" stopColor="#f0f9ff" stopOpacity="0.62" />
+                  <stop offset="100%" stopColor="#e0f2fe" stopOpacity="0.22" />
+                </linearGradient>
+                <linearGradient id={`hero-curve-main-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.99" />
+                  <stop offset="78%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.72" />
+                </linearGradient>
+              </defs>
+              {/* Lapisan luar tipis agar lengkungan terasa halus dan modern */}
+              <path
+                d="M0,0 L760,0 C730,270 840,610 1230,900 L0,900 Z"
+                fill={`url(#hero-curve-soft-${index})`}
+              />
+              {/* Lapisan utama putih melengkung memanjang ke kanan di bagian bawah */}
+              <path
+                d="M0,0 L700,0 C670,290 790,630 1160,900 L0,900 Z"
+                fill={`url(#hero-curve-main-${index})`}
+              />
+            </svg>
             {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
             <div 
               className="absolute inset-x-0 top-0 h-24 pointer-events-none"
