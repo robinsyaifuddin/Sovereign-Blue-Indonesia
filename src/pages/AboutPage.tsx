@@ -12,6 +12,12 @@ import {
   STRATEGIC_APPROACHES
 } from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { LeaderBioModal, type LeaderProfile } from '../components/LeaderBioModal';
+import {
+  DEWAN_PEMBINA_PROFILES,
+  DEWAN_PENGAWAS_PROFILE,
+  resolvePengurusBio
+} from '../data/leaderBios';
 
 export const AboutPage: React.FC = () => {
   const { siteInfo: STORE_SITE_INFO } = useAppStoreData();
@@ -19,6 +25,7 @@ export const AboutPage: React.FC = () => {
   const pengurusSliderRef = useRef<HTMLDivElement>(null);
   const [activeMisi, setActiveMisi] = useState(0);
   const [activeSolusi, setActiveSolusi] = useState(0);
+  const [selectedLeader, setSelectedLeader] = useState<LeaderProfile | null>(null);
 
   const MISI_META = [
     { icon: Cpu, image: "/hero/hero2.png" },
@@ -147,61 +154,59 @@ export const AboutPage: React.FC = () => {
 
       {/* OUR PURPOSE AND MANDATE — Editorial Full-Width Card */}
       <section id="purpose-mandate" className="pt-8 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-stone-100/70 p-4 sm:p-6 lg:p-8 rounded-3xl border border-stone-200/90 shadow-2xs">
-          <div className="bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white rounded-3xl rounded-tr-[80px] rounded-bl-[80px] p-6 sm:p-8 lg:p-10 relative overflow-hidden border border-white/10 shadow-lg space-y-8">
-            
-            {/* Header Section */}
-            <div className="border-b border-white/20 pb-5 max-w-3xl">
-              <span className="text-[11px] uppercase tracking-widest text-sky-200 block font-semibold">
-                Sovereign Blue Foundation
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-1.5 drop-shadow-sm">
-                Our Purpose and Mandate
-              </h2>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed mt-3">
-                Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).
-              </p>
-            </div>
-
-            {/* Dual Content: Purpose & Mandate */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {/* Purpose */}
-              <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-5 sm:p-6 space-y-3">
-                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-200 font-bold">
-                  <span className="w-2 h-2 rounded-full bg-sky-300" />
-                  Our Purpose
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
-                  Menjadikan Indonesia Global Living Laboratory
-                </h3>
-                <p className="text-sm text-white/90 leading-relaxed">
-                  Mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan berbasis riset dari Indonesia untuk dunia — mendorong terwujudnya masyarakat yang inklusif, tangguh, dan berdaya saing global menuju Indonesia Emas 2045.
-                </p>
-              </div>
-
-              {/* Mandate */}
-              <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-5 sm:p-6 space-y-3">
-                <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-200 font-bold">
-                  <span className="w-2 h-2 rounded-full bg-sky-300" />
-                  Our Mandate
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
-                  Penghubung Kolaborasi Lintas Sektor
-                </h3>
-                <p className="text-sm text-white/90 leading-relaxed">
-                  Menjadi penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti, terukur, dan dapat direplikasi di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
-                </p>
-              </div>
-            </div>
-
-            {/* Footer Statement */}
-            <div className="pt-2 border-t border-white/15">
-              <p className="text-xs sm:text-sm font-semibold text-sky-100 tracking-wide">
-                Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.
-              </p>
-            </div>
-
+        <div className="bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white rounded-3xl rounded-tr-[64px] rounded-bl-[64px] p-6 sm:p-8 lg:p-10 relative overflow-hidden border border-white/10 shadow-lg space-y-8">
+          
+          {/* Header Section */}
+          <div className="border-b border-white/20 pb-5 max-w-3xl">
+            <span className="text-[11px] uppercase tracking-widest text-sky-200 block font-semibold">
+              Sovereign Blue Foundation
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-1.5 drop-shadow-sm">
+              Our Purpose and Mandate
+            </h2>
+            <p className="text-sm sm:text-base text-white/90 leading-relaxed mt-3">
+              Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).
+            </p>
           </div>
+
+          {/* Dual Content: Purpose & Mandate (White Cards with Sovereign Blue Text) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-8">
+            {/* Purpose */}
+            <div className="bg-white border border-sky-100 rounded-2xl p-5 sm:p-6 space-y-3 shadow-md">
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-700 font-bold">
+                <span className="w-2 h-2 rounded-full bg-sky-600" />
+                Our Purpose
+              </span>
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#03203c] leading-snug">
+                Menjadikan Indonesia Global Living Laboratory
+              </h3>
+              <p className="text-sm text-[#07325b]/85 leading-relaxed">
+                Mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan berbasis riset dari Indonesia untuk dunia — mendorong terwujudnya masyarakat yang inklusif, tangguh, dan berdaya saing global menuju Indonesia Emas 2045.
+              </p>
+            </div>
+
+            {/* Mandate */}
+            <div className="bg-white border border-sky-100 rounded-2xl p-5 sm:p-6 space-y-3 shadow-md">
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-sky-700 font-bold">
+                <span className="w-2 h-2 rounded-full bg-sky-600" />
+                Our Mandate
+              </span>
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#03203c] leading-snug">
+                Penghubung Kolaborasi Lintas Sektor
+              </h3>
+              <p className="text-sm text-[#07325b]/85 leading-relaxed">
+                Menjadi penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti, terukur, dan dapat direplikasi di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
+              </p>
+            </div>
+          </div>
+
+          {/* Footer Statement */}
+          <div className="pt-2 border-t border-white/15">
+            <p className="text-xs sm:text-sm font-semibold text-sky-100 tracking-wide">
+              Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.
+            </p>
+          </div>
+
         </div>
       </section>
 
@@ -244,7 +249,6 @@ export const AboutPage: React.FC = () => {
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
                   Tujuh Misi Strategis Yayasan
                 </span>
-                <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs text-stone-600">
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
@@ -606,7 +610,6 @@ export const AboutPage: React.FC = () => {
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
                   Struktur The SBF
                 </span>
-                <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 tracking-tight leading-[1.12]">
                 Dewan &amp; Pengelola Yayasan
@@ -641,90 +644,47 @@ export const AboutPage: React.FC = () => {
 
             {/* Layout 3 Card Sejajar Dewan Pembina */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              {/* Ketua Dewan Pembina */}
-              <div className="group relative rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md transition-all duration-300 p-6 flex flex-col">
-                <div className="flex items-start gap-4">
-                  <div className="relative w-20 aspect-[3/4] rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
-                    <img 
-                      src="/Pengurus/dora.webp" 
-                      alt="drg. Yulita Dora" 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                    <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"></div>
+              {DEWAN_PEMBINA_PROFILES.map((profile) => (
+                <button
+                  key={profile.name}
+                  type="button"
+                  onClick={() => setSelectedLeader(profile)}
+                  className="group relative text-left rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 transition-all duration-300 p-6 flex flex-col justify-between cursor-pointer active:scale-[0.99]"
+                >
+                  <div className="flex items-start gap-4 w-full">
+                    <div className="relative w-20 aspect-[3/4] rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
+                      <img 
+                        src={profile.image} 
+                        alt={profile.name} 
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"></div>
+                    </div>
+
+                    <div className="flex-1 space-y-1">
+                      <h4 className="text-base font-bold text-slate-900 group-hover:text-sky-900 transition-colors tracking-tight leading-snug">
+                        {profile.name}
+                      </h4>
+                      <p className="text-xs text-sky-800 font-semibold">
+                        {profile.role}
+                      </p>
+                      <p className="text-xs text-stone-600 leading-relaxed font-normal pt-0.5">
+                        {profile.shortDesc}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex-1 space-y-1">
-                    <h4 className="text-base font-bold text-slate-900 tracking-tight leading-snug">
-                      drg. Yulita Dora
-                    </h4>
-                    <p className="text-xs text-sky-800 font-semibold">
-                      Ketua Dewan Pembina
-                    </p>
-                    <p className="text-xs text-stone-600 leading-relaxed font-normal pt-0.5">
-                      Mengarahkan kebijakan strategis, visi kedaulatan maritim, dan tata nilai keberlanjutan yayasan.
-                    </p>
+                  <div className="mt-4 pt-3 border-t border-stone-100 w-full flex items-center justify-between text-[11px] font-semibold text-sky-800">
+                    <span>Lihat Biografi</span>
+                    <span className="w-6 h-6 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
+                      <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+                    </span>
                   </div>
-                </div>
-              </div>
-
-              {/* Anggota 1 */}
-              <div className="group relative rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md transition-all duration-300 p-6 flex flex-col">
-                <div className="flex items-start gap-4">
-                  <div className="relative w-20 aspect-[3/4] rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
-                    <img 
-                      src="/Pengurus/simon.webp" 
-                      alt="Brigjen TNI (Purn) Simon Petrus Kamlasi" 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  </div>
-
-                  <div className="flex-1 space-y-1">
-                    <h4 className="text-base font-bold text-slate-900 tracking-tight leading-snug">
-                      Brigjen TNI (Purn) Simon Petrus Kamlasi
-                    </h4>
-                    <p className="text-xs text-sky-800 font-semibold">
-                      Anggota Dewan Pembina
-                    </p>
-                    <p className="text-xs text-stone-600 leading-relaxed font-normal pt-0.5">
-                      Ketahanan kawasan maritim, teritorial kepulauan, dan kedaulatan pesisir nusantara.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Anggota 2 */}
-              <div className="group relative rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md transition-all duration-300 p-6 flex flex-col">
-                <div className="flex items-start gap-4">
-                  <div className="relative w-20 aspect-[3/4] rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
-                    <img 
-                      src="/Pengurus/dimas.webp" 
-                      alt="Nurwahid Dimas Saputro, S.T, M.Eng." 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  </div>
-
-                  <div className="flex-1 space-y-1">
-                    <h4 className="text-base font-bold text-slate-900 tracking-tight leading-snug">
-                      Nurwahid Dimas Saputro, S.T, M.Eng.
-                    </h4>
-                    <p className="text-xs text-sky-800 font-semibold">
-                      Anggota Dewan Pembina
-                    </p>
-                    <p className="text-xs text-stone-600 leading-relaxed font-normal pt-0.5">
-                      Inovasi rekayasa teknologi kelautan, tata kelola keberlanjutan, dan riset terapan.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -744,35 +704,44 @@ export const AboutPage: React.FC = () => {
 
             {/* Card Frame Dewan Pengawas */}
             <div className="max-w-2xl">
-              <div className="group relative rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-start gap-4 sm:gap-5">
-                    <div className="relative w-24 aspect-[3/4] sm:w-28 rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
-                      <img 
-                        src="/Pengurus/ihsan.webp" 
-                        alt="Kolonel (Purn) Muhammad Ihsan, M.Sc" 
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                      <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"></div>
-                    </div>
+              <button
+                type="button"
+                onClick={() => setSelectedLeader(DEWAN_PENGAWAS_PROFILE)}
+                className="group relative w-full text-left rounded-3xl overflow-hidden bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between cursor-pointer active:scale-[0.99]"
+              >
+                <div className="flex items-start gap-4 sm:gap-5 w-full">
+                  <div className="relative w-24 aspect-[3/4] sm:w-28 rounded-2xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200/80 shadow-2xs flex items-center justify-center">
+                    <img 
+                      src={DEWAN_PENGAWAS_PROFILE.image} 
+                      alt={DEWAN_PENGAWAS_PROFILE.name} 
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"></div>
+                  </div>
 
-                    <div className="flex-1 space-y-1.5 pt-1">
-                      <h4 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                        Kolonel (Purn) Muhammad Ihsan, M.Sc
-                      </h4>
-                      <p className="text-xs text-sky-800 font-bold">
-                        Ketua Dewan Pengawas
-                      </p>
-                      <p className="text-xs text-stone-600 leading-relaxed font-normal pt-1">
-                        Memastikan akuntabilitas institusi, integritas operasional, dan kepatuhan tata kelola yayasan secara berkesinambungan.
-                      </p>
-                    </div>
+                  <div className="flex-1 space-y-1.5 pt-1">
+                    <h4 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-sky-900 transition-colors tracking-tight leading-snug">
+                      {DEWAN_PENGAWAS_PROFILE.name}
+                    </h4>
+                    <p className="text-xs text-sky-800 font-bold">
+                      {DEWAN_PENGAWAS_PROFILE.role}
+                    </p>
+                    <p className="text-xs text-stone-600 leading-relaxed font-normal pt-1">
+                      {DEWAN_PENGAWAS_PROFILE.shortDesc}
+                    </p>
                   </div>
                 </div>
-              </div>
+
+                <div className="mt-4 pt-3 border-t border-stone-100 w-full flex items-center justify-between text-[11px] font-semibold text-sky-800">
+                  <span>Lihat Biografi</span>
+                  <span className="w-6 h-6 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
+                    <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+                  </span>
+                </div>
+              </button>
             </div>
           </div>
 
@@ -847,11 +816,13 @@ export const AboutPage: React.FC = () => {
                   .join('') || item.name.charAt(0);
 
                 return (
-                  <div
+                  <button
                     key={idx}
-                    className="w-[190px] sm:w-[210px] xl:w-auto shrink-0 xl:shrink group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-2xs hover:shadow-md transition-all duration-300 p-3 flex flex-col justify-between snap-start"
+                    type="button"
+                    onClick={() => setSelectedLeader(resolvePengurusBio(item, resolvedPhoto))}
+                    className="w-[190px] sm:w-[210px] xl:w-auto shrink-0 xl:shrink text-left group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 transition-all duration-300 p-3 flex flex-col justify-between snap-start cursor-pointer active:scale-[0.99]"
                   >
-                    <div className="space-y-2.5">
+                    <div className="space-y-2.5 w-full">
                       {/* Frame Foto Profile Rasio Aspect 3:4 */}
                       <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200/70 flex items-center justify-center">
                         {hasRealPhoto ? (
@@ -882,20 +853,20 @@ export const AboutPage: React.FC = () => {
                         <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold block leading-tight line-clamp-1" title={item.role}>
                           {item.role}
                         </span>
-                        <h4 className="text-xs sm:text-[13px] font-extrabold text-slate-900 tracking-tight leading-snug line-clamp-2" title={item.name}>
+                        <h4 className="text-xs sm:text-[13px] font-extrabold text-slate-900 group-hover:text-sky-900 transition-colors tracking-tight leading-snug line-clamp-2" title={item.name}>
                           {item.name}
                         </h4>
                       </div>
                     </div>
 
                     {/* Footer Card Kompak */}
-                    <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[10px] text-stone-500">
-                      <span>SBF</span>
+                    <div className="mt-3 pt-2.5 border-t border-stone-100 w-full flex items-center justify-between text-[10px] font-semibold text-sky-800">
+                      <span>Lihat Biografi</span>
                       <div className="shrink-0 w-5 h-5 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center font-bold shadow-2xs group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
                         <ArrowRight className="w-3 h-3 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
                       </div>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -903,6 +874,11 @@ export const AboutPage: React.FC = () => {
 
         </div>
       </section>
+
+      <LeaderBioModal
+        leader={selectedLeader}
+        onClose={() => setSelectedLeader(null)}
+      />
 
     </div>
   );

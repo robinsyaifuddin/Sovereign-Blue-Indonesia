@@ -405,7 +405,6 @@ export const HomePage: React.FC = () => {
               <span className="text-xs font-bold text-sky-800 uppercase tracking-widest">
                 {INDONESIA_CONTEXT.eyebrow}
               </span>
-              <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
             </div>
 
             <h2 className="text-xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.2] sm:leading-[1.18]">
@@ -441,7 +440,6 @@ export const HomePage: React.FC = () => {
                 <span className="text-xs font-bold text-sky-800 uppercase tracking-widest block">
                   Empat Pilar Utama
                 </span>
-                <span className="h-[2px] w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
                 Program Utama The SBF.
@@ -694,8 +692,7 @@ export const HomePage: React.FC = () => {
                 <span className="text-xs font-bold text-sky-800 uppercase tracking-widest">
                   Metodologi Kami
                 </span>
-                <span className="h-[2px] w-12 bg-sky-600 rounded-full" />
-              </div>
+                </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Pendekatan Strategis
               </h2>

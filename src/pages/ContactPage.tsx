@@ -91,7 +91,6 @@ export const ContactPage: React.FC = () => {
                 <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
                   Hubungi Kami
                 </span>
-                <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
                 Mari Berkolaborasi <br />

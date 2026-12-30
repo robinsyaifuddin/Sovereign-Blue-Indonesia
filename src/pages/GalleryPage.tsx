@@ -123,7 +123,6 @@ export const GalleryPage: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
               Kisah & Cerita Kami
             </span>
-            <span className="h-[2px] w-14 sm:w-16 bg-sky-600 block rounded-full"></span>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

@@ -211,3 +211,23 @@
 
 .border-gold-500 { border-color: #01aafd; }
 .border-gold-400 { border-color: #38bdf8; }
+
+/* Native Modal Dialog Styling & Scroll Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(94vw, 52rem);
+  max-height: 92dvh;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(3, 32, 60, 0.65);
+  backdrop-filter: blur(4px);
+}
+
