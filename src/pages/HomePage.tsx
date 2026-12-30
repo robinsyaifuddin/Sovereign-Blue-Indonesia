@@ -254,14 +254,14 @@ export const HomePage: React.FC = () => {
                 index === currentSlide ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Gradasi Dasar Halus Sedikit Lebih ke Kanan untuk Kedalaman */}
+            {/* Gradasi Dasar Ultra-Halus (Meluas ke Kanan dengan Transisi Transparan Lembut) */}
             <div 
               className="absolute inset-0 pointer-events-none hidden sm:block"
               style={{
-                background: 'linear-gradient(108deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 38%, rgba(240, 249, 255, 0.32) 64%, rgba(255, 255, 255, 0) 84%)'
+                background: 'linear-gradient(108deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 28%, rgba(248, 252, 255, 0.50) 48%, rgba(240, 249, 255, 0.22) 66%, rgba(240, 249, 255, 0.06) 80%, rgba(255, 255, 255, 0) 92%)'
               }}
             />
-            {/* Bentuk Melengkung Putih Modern (Bagian Bawah Lebih Memanjang ke Kanan) */}
+            {/* Bentuk Melengkung Putih Modern dengan Tepi Transparan Lebih Halus */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none hidden sm:block"
               viewBox="0 0 1440 900"
@@ -269,26 +269,37 @@ export const HomePage: React.FC = () => {
               aria-hidden="true"
             >
               <defs>
-                <linearGradient id={`hero-curve-soft-${index}`} x1="0%" y1="0%" x2="100%" y2="10%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
-                  <stop offset="70%" stopColor="#f0f9ff" stopOpacity="0.62" />
-                  <stop offset="100%" stopColor="#e0f2fe" stopOpacity="0.22" />
+                <filter id={`hero-blur-soft-${index}`} x="-10%" y="-10%" width="130%" height="120%">
+                  <feGaussianBlur stdDeviation="28" />
+                </filter>
+                <filter id={`hero-blur-main-${index}`} x="-10%" y="-10%" width="130%" height="120%">
+                  <feGaussianBlur stdDeviation="16" />
+                </filter>
+                <linearGradient id={`hero-curve-soft-${index}`} x1="0%" y1="0%" x2="100%" y2="8%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+                  <stop offset="45%" stopColor="#ffffff" stopOpacity="0.58" />
+                  <stop offset="78%" stopColor="#f0f9ff" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0" />
                 </linearGradient>
                 <linearGradient id={`hero-curve-main-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.99" />
-                  <stop offset="78%" stopColor="#ffffff" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.72" />
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+                  <stop offset="48%" stopColor="#ffffff" stopOpacity="0.92" />
+                  <stop offset="76%" stopColor="#f8fcff" stopOpacity="0.62" />
+                  <stop offset="92%" stopColor="#f0f9ff" stopOpacity="0.20" />
+                  <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0" />
                 </linearGradient>
               </defs>
-              {/* Lapisan luar tipis agar lengkungan terasa halus dan modern */}
+              {/* Lapisan luar transparan lembut untuk transisi menyatu ke gambar */}
               <path
-                d="M0,0 L760,0 C730,270 840,610 1230,900 L0,900 Z"
+                d="M-40,-40 L790,-40 C750,270 870,610 1280,940 L-40,940 Z"
                 fill={`url(#hero-curve-soft-${index})`}
+                filter={`url(#hero-blur-soft-${index})`}
               />
               {/* Lapisan utama putih melengkung memanjang ke kanan di bagian bawah */}
               <path
-                d="M0,0 L700,0 C670,290 790,630 1160,900 L0,900 Z"
+                d="M-30,-30 L720,-30 C680,290 800,630 1180,930 L-30,930 Z"
                 fill={`url(#hero-curve-main-${index})`}
+                filter={`url(#hero-blur-main-${index})`}
               />
             </svg>
             {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
