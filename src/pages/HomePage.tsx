@@ -254,25 +254,25 @@ export const HomePage: React.FC = () => {
                 index === currentSlide ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Gradasi Dominan Putih Bersih ke Transparan Biru Muda di Kanan */}
+            {/* Gradasi Dominan Putih Terfokus di Setengah Kiri agar Gambar Lebih Tampak di Kanan */}
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(95deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.96) 40%, rgba(240, 249, 255, 0.72) 70%, rgba(224, 242, 254, 0.28) 100%)'
+                background: 'linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.90) 28%, rgba(240, 249, 255, 0.45) 48%, rgba(255, 255, 255, 0) 64%)'
               }}
             />
             {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
             <div 
-              className="absolute inset-x-0 top-0 h-32 pointer-events-none"
+              className="absolute inset-x-0 top-0 h-24 pointer-events-none"
               style={{
-                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.6) 55%, transparent 100%)'
+                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.35) 55%, transparent 100%)'
               }}
             />
             {/* Penyeimbang gradasi putih pada perangkat mobile agar teks tetap tajam */}
             <div 
               className="absolute inset-0 pointer-events-none sm:hidden"
               style={{
-                background: 'linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.85) 55%, rgba(240, 249, 255, 0.45) 100%)'
+                background: 'linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.25) 100%)'
               }}
             />
           </div>
@@ -280,7 +280,7 @@ export const HomePage: React.FC = () => {
 
         {/* Content Container (Editorial Alignment) */}
         <div className="relative max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 z-10 flex-1 flex flex-col justify-center pt-20 pb-4 sm:pt-24 sm:pb-2">
-          <div className="max-w-3xl relative min-h-[290px] sm:min-h-[310px] lg:min-h-[330px]">
+          <div className="max-w-3xl relative min-h-[260px] sm:min-h-[280px] lg:min-h-[300px]">
             {HERO_SLIDES.map((slide, index) => (
               <div
                 key={index}
@@ -290,14 +290,6 @@ export const HomePage: React.FC = () => {
                     : 'opacity-0 translate-y-3 absolute inset-0 pointer-events-none'
                 }`}
               >
-                {/* Badge Eyebrow Biru Clean */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50/95 border border-sky-200/80 text-sky-800 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />
-                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                    {slide.badge}
-                  </span>
-                </div>
-
                 {/* Heading Modern Biru Tua Sovereign Blue */}
                 <h1 className="text-[32px] sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-extrabold tracking-tight text-[#03203c] leading-[1.09] max-w-3xl">
                   {slide.title}
