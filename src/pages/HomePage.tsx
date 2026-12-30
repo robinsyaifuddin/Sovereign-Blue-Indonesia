@@ -13,13 +13,20 @@ import {
   NEWS_DATA as FALLBACK_NEWS,
   GALLERY_ITEMS as FALLBACK_GALLERY,
   INDONESIA_CONTEXT,
-  STRATEGIC_APPROACHES
+  STRATEGIC_APPROACHES as STRATEGIC_APPROACHES_ID
 } from '../data/siteData';
+import {
+  HERO_SLIDES_EN,
+  STRIP_PILLARS_EN,
+  HOME_PROGRAMS_EN,
+  STRATEGIC_APPROACHES_EN
+} from '../data/translations';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 import { createSlug } from '../utils/slug';
 import { getImageUrl } from '../utils/imageHelper';
 
-const HERO_SLIDES = [
+const HERO_SLIDES_ID = [
   {
     image: "/hero/hero1.png",
     title: "Advancing Intelligence, Resilience & Sustainability",
@@ -52,7 +59,7 @@ const HERO_SLIDES = [
   }
 ];
 
-const STRIP_PILLARS = [
+const STRIP_PILLARS_ID = [
   {
     icon: Cpu,
     title: "AI & Inovasi Digital",
@@ -87,6 +94,12 @@ const STRIP_PILLARS = [
 
 export const HomePage: React.FC = () => {
   const { ppdbSettings, news, gallery, facilities, programs, siteInfo } = useAppStoreData();
+  const { isEn } = useLanguage();
+  const HERO_SLIDES = isEn ? HERO_SLIDES_EN : HERO_SLIDES_ID;
+  const STRIP_PILLARS = isEn
+    ? STRIP_PILLARS_ID.map((p, i) => ({ ...p, ...STRIP_PILLARS_EN[i] }))
+    : STRIP_PILLARS_ID;
+  const STRATEGIC_APPROACHES = isEn ? STRATEGIC_APPROACHES_EN : STRATEGIC_APPROACHES_ID;
   const NEWS_DATA = news && news.length > 0 ? news : FALLBACK_NEWS;
   const GALLERY_ITEMS = gallery && gallery.length > 0 ? gallery : FALLBACK_GALLERY;
   const FACILITIES = facilities && facilities.length > 0 ? facilities : FALLBACK_FACILITIES;
@@ -133,7 +146,7 @@ export const HomePage: React.FC = () => {
   const newsHeroSlides = NEWS_DATA.slice(0, 4);
   const currentNewsSlide = newsHeroSlides[newsHeroIndex] || newsHeroSlides[0];
 
-  const PROGRAM_DATA = [
+  const PROGRAM_DATA_ID = [
     {
       id: "ai-digital",
       category: "Pilar 01",
@@ -224,9 +237,17 @@ export const HomePage: React.FC = () => {
     }
   ];
 
+  const PROGRAM_DATA = isEn
+    ? PROGRAM_DATA_ID.map((p, i) => ({
+        ...p,
+        ...HOME_PROGRAMS_EN[i],
+        stats: { ...p.stats, label: HOME_PROGRAMS_EN[i].statsLabel },
+      }))
+    : PROGRAM_DATA_ID;
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES_ID.length);
     }, 10000);
     return () => clearInterval(timer);
   }, []);
@@ -305,7 +326,7 @@ export const HomePage: React.FC = () => {
                     to="/program"
                     className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#03203c] via-[#07325b] to-[#0284c7] hover:from-[#07325b] hover:to-[#0369a1] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
                   >
-                    <span>Pelajari Program</span>
+                    <span>{isEn ? 'Explore Programs' : 'Pelajari Program'}</span>
                     <ArrowRight className="w-4 h-4 text-sky-200 group-hover:translate-x-1 transition-transform duration-200" />
                   </Link>
                   
@@ -313,7 +334,7 @@ export const HomePage: React.FC = () => {
                     to="/kontak"
                     className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/90 hover:bg-sky-50 border border-sky-200 hover:border-sky-400 text-[#07325b] font-semibold text-xs sm:text-sm tracking-wide shadow-2xs transition-all duration-200 active:scale-[0.98]"
                   >
-                    <span>Hubungi Kami</span>
+                    <span>{isEn ? 'Contact Us' : 'Hubungi Kami'}</span>
                     <ArrowRight className="w-4 h-4 text-sky-600 group-hover:translate-x-1 transition-transform duration-200" />
                   </Link>
                 </div>
@@ -411,11 +432,17 @@ export const HomePage: React.FC = () => {
             </div>
 
             <h2 className="text-xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-[1.2] sm:leading-[1.18]">
-              Menghubungkan Sains, Teknologi &amp; <span className="text-sky-800">Keberlanjutan Menuju 2045</span>
+              {isEn ? (
+                <>Connecting Science, Technology &amp; <span className="text-sky-800">Sustainability Toward 2045</span></>
+              ) : (
+                <>Menghubungkan Sains, Teknologi &amp; <span className="text-sky-800">Keberlanjutan Menuju 2045</span></>
+              )}
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Berkedudukan di Jakarta, Sovereign Blue Foundation (SBF) berperan sebagai penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menciptakan solusi berbasis bukti yang dapat diukur dan direplikasi.
+              {isEn
+                ? 'Based in Jakarta, Sovereign Blue Foundation (SBF) bridges government, universities, research institutions, industry, international organizations, and communities to create evidence-based, measurable, and replicable solutions.'
+                : 'Berkedudukan di Jakarta, Sovereign Blue Foundation (SBF) berperan sebagai penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menciptakan solusi berbasis bukti yang dapat diukur dan direplikasi.'}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -423,7 +450,7 @@ export const HomePage: React.FC = () => {
                 to="/tentang-kami"
                 className="inline-flex items-center gap-2 bg-aurora-btn text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5 active:scale-95"
               >
-                <span>Baca Profil &amp; Visi 2045</span>
+                <span>{isEn ? 'Read Profile & Vision 2045' : 'Baca Profil & Visi 2045'}</span>
                 <ArrowRight className="w-4 h-4 text-sky-200" />
               </Link>
             </div>
@@ -441,11 +468,11 @@ export const HomePage: React.FC = () => {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs font-bold text-sky-800 uppercase tracking-widest block">
-                  Empat Pilar Utama
+                  {isEn ? 'Four Core Pillars' : 'Empat Pilar Utama'}
                 </span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
-                Program Utama The SBF.
+                {isEn ? 'The SBF Core Programs.' : 'Program Utama The SBF.'}
               </h2>
             </div>
             <div className="max-w-md">
@@ -693,11 +720,11 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-4 space-y-2">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs font-bold text-sky-800 uppercase tracking-widest">
-                  Metodologi Kami
+                  {isEn ? 'Our Methodology' : 'Metodologi Kami'}
                 </span>
                 </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Pendekatan Strategis
+                {isEn ? 'Strategic Approaches' : 'Pendekatan Strategis'}
               </h2>
             </div>
 
@@ -802,7 +829,7 @@ export const HomePage: React.FC = () => {
                     to="/berita" 
                     className="text-[11px] font-semibold text-sky-700 hover:text-sky-800 transition-colors"
                   >
-                    Lihat Semua
+                    {isEn ? 'View All' : 'Lihat Semua'}
                   </Link>
                 </div>
 
@@ -857,7 +884,7 @@ export const HomePage: React.FC = () => {
                   to="/berita" 
                   className="text-xs text-sky-700 font-semibold hover:text-sky-800 inline-flex items-center gap-1 transition-colors"
                 >
-                  <span>Jelajahi seluruh kabar &amp; riset</span>
+                  <span>{isEn ? 'Explore all news & research' : 'Jelajahi seluruh kabar & riset'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -884,7 +911,7 @@ export const HomePage: React.FC = () => {
                     to="/galeri"
                     className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-sky-900 hover:text-sky-700 transition-colors group"
                   >
-                    <span>Jelajahi Galeri</span>
+                    <span>{isEn ? 'Explore Gallery' : 'Jelajahi Galeri'}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-sky-800 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>

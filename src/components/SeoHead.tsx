@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 const SITE_URL = 'https://sovereignblue.web.id';
 const SITE_NAME = 'Sovereign Blue Foundation';
@@ -13,7 +14,7 @@ interface RouteSeo {
   noindex?: boolean;
 }
 
-const ROUTE_SEO_MAP: Record<string, RouteSeo> = {
+const ROUTE_SEO_MAP_ID: Record<string, RouteSeo> = {
   '/': {
     title: `${SITE_NAME} — Advancing Intelligence, Resilience & Sustainability`,
     description:
@@ -106,6 +107,99 @@ const ROUTE_SEO_MAP: Record<string, RouteSeo> = {
   },
 };
 
+const ROUTE_SEO_MAP_EN: Record<string, RouteSeo> = {
+  '/': {
+    title: `${SITE_NAME} — Advancing Intelligence, Resilience & Sustainability`,
+    description:
+      'Sovereign Blue Foundation (SBF) is a nonprofit foundation in Jakarta advancing AI, food security, green energy, conservation, education, and sustainable tourism toward Golden Indonesia 2045.',
+    canonicalPath: '/',
+  },
+  '/tentang-kami': {
+    title: `About Us — Our Purpose and Mandate | ${SITE_NAME}`,
+    description:
+      'Profile, Our Purpose and Mandate, Vision 2045, 7 Strategic Missions, and the Board of Trustees, Supervisory Board, and Executive Board of Sovereign Blue Foundation (SBF) in Jakarta, Indonesia.',
+    canonicalPath: '/tentang-kami',
+    breadcrumbName: 'About Us',
+  },
+  '/about': {
+    title: `About Us — Our Purpose and Mandate | ${SITE_NAME}`,
+    description:
+      'Profile, Our Purpose and Mandate, Vision 2045, 7 Strategic Missions, and the Board of Trustees, Supervisory Board, and Executive Board of Sovereign Blue Foundation (SBF) in Jakarta, Indonesia.',
+    canonicalPath: '/tentang-kami',
+    breadcrumbName: 'About Us',
+  },
+  '/program': {
+    title: `Strategic Programs | ${SITE_NAME}`,
+    description:
+      'Four core programs of Sovereign Blue Foundation: AI & Digital Innovation, Food Security & Sustainable Agriculture, Green Energy & Climate Solutions, and Conservation, Education & Sustainable Tourism.',
+    canonicalPath: '/program',
+    breadcrumbName: 'Programs',
+  },
+  '/programs/ai-digital': {
+    title: `Artificial Intelligence & Digital Innovation | ${SITE_NAME}`,
+    description:
+      'AI literacy, technology ethics, public-good artificial intelligence applications, and digital talent incubation in Indonesia by Sovereign Blue Foundation.',
+    canonicalPath: '/programs/ai-digital',
+    breadcrumbName: 'AI & Digital Innovation',
+  },
+  '/programs/food-security': {
+    title: `Food Security & Sustainable Agriculture | ${SITE_NAME}`,
+    description:
+      'Food security, smart farming, food technology and nutrition innovation, and local farmer empowerment by Sovereign Blue Foundation.',
+    canonicalPath: '/programs/food-security',
+    breadcrumbName: 'Food Security',
+  },
+  '/programs/green-energy': {
+    title: `Green Energy & Climate Solutions | ${SITE_NAME}`,
+    description:
+      'Renewable energy education, community solar demonstration projects, and green skills training for youth by Sovereign Blue Foundation.',
+    canonicalPath: '/programs/green-energy',
+    breadcrumbName: 'Green Energy',
+  },
+  '/programs/conservation-tourism': {
+    title: `Conservation, Education & Sustainable Tourism | ${SITE_NAME}`,
+    description:
+      'Science-based biodiversity restoration and monitoring, sustainability education, and regenerative tourism by Sovereign Blue Foundation.',
+    canonicalPath: '/programs/conservation-tourism',
+    breadcrumbName: 'Conservation & Tourism',
+  },
+  '/galeri': {
+    title: `Gallery & Activity Documentation | ${SITE_NAME}`,
+    description:
+      'Documentation of research, AI training, food security, green energy, and environmental conservation activities by Sovereign Blue Foundation Indonesia.',
+    canonicalPath: '/galeri',
+    breadcrumbName: 'Gallery',
+  },
+  '/berita': {
+    title: `News, Articles & Insights | ${SITE_NAME}`,
+    description:
+      'Latest news, research articles, and program updates from Sovereign Blue Foundation on AI, food security, green energy, conservation, and Golden Indonesia 2045.',
+    canonicalPath: '/berita',
+    breadcrumbName: 'News',
+  },
+  '/news': {
+    title: `News, Articles & Insights | ${SITE_NAME}`,
+    description:
+      'Latest news, research articles, and program updates from Sovereign Blue Foundation on AI, food security, green energy, conservation, and Golden Indonesia 2045.',
+    canonicalPath: '/berita',
+    breadcrumbName: 'News',
+  },
+  '/kontak': {
+    title: `Contact & Collaboration | ${SITE_NAME}`,
+    description:
+      'Contact Sovereign Blue Foundation (SBF) Jakarta for partnerships, research collaboration, or press inquiries via contact@sovereignblue.org, partnership@sovereignblue.org, or WhatsApp +62 887-4375-3253-03.',
+    canonicalPath: '/kontak',
+    breadcrumbName: 'Contact',
+  },
+  '/contact': {
+    title: `Contact & Collaboration | ${SITE_NAME}`,
+    description:
+      'Contact Sovereign Blue Foundation (SBF) Jakarta for partnerships, research collaboration, or press inquiries via contact@sovereignblue.org, partnership@sovereignblue.org, or WhatsApp +62 887-4375-3253-03.',
+    canonicalPath: '/kontak',
+    breadcrumbName: 'Contact',
+  },
+};
+
 function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!tag) {
@@ -128,22 +222,26 @@ function setCanonical(href: string) {
 
 export const SeoHead: React.FC = () => {
   const { pathname } = useLocation();
+  const { isEn } = useLanguage();
 
   useEffect(() => {
     const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
     const isAdmin = cleanPath.startsWith('/admin');
     const isNewsDetail = cleanPath.startsWith('/berita/') || cleanPath.startsWith('/news/');
+    const map = isEn ? ROUTE_SEO_MAP_EN : ROUTE_SEO_MAP_ID;
 
     let seo: RouteSeo;
     if (isAdmin) {
       seo = {
         title: `Admin Dashboard | ${SITE_NAME}`,
-        description: 'Panel administrasi internal Sovereign Blue Foundation.',
+        description: isEn
+          ? 'Internal administration panel of Sovereign Blue Foundation.'
+          : 'Panel administrasi internal Sovereign Blue Foundation.',
         canonicalPath: '/admin',
         noindex: true,
       };
-    } else if (ROUTE_SEO_MAP[cleanPath]) {
-      seo = ROUTE_SEO_MAP[cleanPath];
+    } else if (map[cleanPath]) {
+      seo = map[cleanPath];
     } else if (isNewsDetail) {
       const slug = cleanPath.split('/').slice(2).join('/');
       const readableTitle = slug
@@ -152,12 +250,14 @@ export const SeoHead: React.FC = () => {
         .join(' ');
       seo = {
         title: `${readableTitle} | ${SITE_NAME}`,
-        description: `Artikel dan informasi resmi dari ${SITE_NAME}: ${readableTitle}.`,
+        description: isEn
+          ? `Official article and updates from ${SITE_NAME}: ${readableTitle}.`
+          : `Artikel dan informasi resmi dari ${SITE_NAME}: ${readableTitle}.`,
         canonicalPath: `/berita/${slug}`,
         breadcrumbName: readableTitle,
       };
     } else {
-      seo = ROUTE_SEO_MAP['/'];
+      seo = map['/'];
     }
 
     const canonicalUrl = `${SITE_URL}${seo.canonicalPath}`;
@@ -174,6 +274,7 @@ export const SeoHead: React.FC = () => {
     );
     setCanonical(canonicalUrl);
 
+    setMetaTag('property', 'og:locale', isEn ? 'en_US' : 'id_ID');
     setMetaTag('property', 'og:title', seo.title);
     setMetaTag('property', 'og:description', seo.description);
     setMetaTag('property', 'og:url', canonicalUrl);
@@ -184,7 +285,6 @@ export const SeoHead: React.FC = () => {
     setMetaTag('name', 'twitter:url', canonicalUrl);
     setMetaTag('name', 'twitter:image', DEFAULT_IMAGE);
 
-    // Dynamic BreadcrumbList JSON-LD for Google Search
     const scriptId = 'dynamic-breadcrumb-jsonld';
     const existing = document.getElementById(scriptId);
     if (existing) existing.remove();
@@ -194,7 +294,7 @@ export const SeoHead: React.FC = () => {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Beranda',
+          name: isEn ? 'Home' : 'Beranda',
           item: `${SITE_URL}/`,
         },
         ...(isNewsDetail
@@ -202,7 +302,7 @@ export const SeoHead: React.FC = () => {
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Berita',
+                name: isEn ? 'News' : 'Berita',
                 item: `${SITE_URL}/berita`,
               },
               {
@@ -232,7 +332,7 @@ export const SeoHead: React.FC = () => {
       });
       document.head.appendChild(script);
     }
-  }, [pathname]);
+  }, [pathname, isEn]);
 
   return null;
 };

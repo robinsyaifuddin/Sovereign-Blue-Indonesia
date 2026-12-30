@@ -10,10 +10,12 @@ import {
 } from '../data/siteData';
 import { createSlug } from '../utils/slug';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 import { getImageUrl } from '../utils/imageHelper';
 
 export const NewsPage: React.FC = () => {
   const { news } = useAppStoreData();
+  const { isEn } = useLanguage();
   const NEWS_DATA = news && news.length > 0 ? news : FALLBACK_NEWS;
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -119,7 +121,7 @@ export const NewsPage: React.FC = () => {
                   to={`/berita/${currentSlide.slug || createSlug(currentSlide.title)}`}
                   className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-500 hover:text-white px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-[0.98]"
                 >
-                  <span>Baca Selengkapnya</span>
+                  <span>{isEn ? 'Read More' : 'Baca Selengkapnya'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 

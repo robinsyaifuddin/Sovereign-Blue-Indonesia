@@ -10,11 +10,13 @@ import {
 import { NEWS_DATA as FALLBACK_NEWS } from '../data/siteData';
 import { createSlug } from '../utils/slug';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 
 export const NewsDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [copied, setCopied] = React.useState(false);
   const { news } = useAppStoreData();
+  const { isEn } = useLanguage();
   const NEWS_DATA = news && news.length > 0 ? news : FALLBACK_NEWS;
 
   // Hanya gunakan artikel asli dari database / news store
@@ -97,9 +99,9 @@ export const NewsDetailPage: React.FC = () => {
       <div className="border-b border-slate-100 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <Link to="/" className="hover:text-sky-700 transition-colors">Beranda</Link>
+            <Link to="/" className="hover:text-sky-700 transition-colors">{isEn ? 'Home' : 'Beranda'}</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-            <Link to="/berita" className="hover:text-sky-700 transition-colors">Berita</Link>
+            <Link to="/berita" className="hover:text-sky-700 transition-colors">{isEn ? 'News' : 'Berita'}</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
             <span className="text-slate-700 font-medium truncate max-w-xs sm:max-w-md">{article.title}</span>
           </div>
@@ -169,7 +171,7 @@ export const NewsDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100/70 px-5 py-2.5 rounded-full transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Kembali ke Halaman Berita</span>
+                <span>{isEn ? 'Back to News' : 'Kembali ke Halaman Berita'}</span>
               </Link>
             </div>
 

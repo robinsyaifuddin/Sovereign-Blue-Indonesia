@@ -1,10 +1,11 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { X, CheckCircle2, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export interface LeaderProfile {
   name: string;
   role: string;
-  group: 'Dewan Pembina' | 'Dewan Pengawas' | 'Dewan Eksekutif';
+  group: 'Dewan Pembina' | 'Dewan Pengawas' | 'Dewan Eksekutif' | 'Board of Trustees' | 'Supervisory Board' | 'Executive Board';
   image: string;
   shortDesc: string;
   bio: string[];
@@ -18,6 +19,7 @@ interface LeaderBioModalProps {
 }
 
 export const LeaderBioModal: React.FC<LeaderBioModalProps> = ({ leader, onClose }) => {
+  const { isEn } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -107,7 +109,7 @@ export const LeaderBioModal: React.FC<LeaderBioModalProps> = ({ leader, onClose 
             <button
               type="submit"
               autoFocus
-              aria-label="Tutup biografi"
+              aria-label={isEn ? 'Close biography' : 'Tutup biografi'}
               className="w-9 h-9 rounded-full bg-white/95 md:bg-stone-100/90 hover:bg-sky-800 text-slate-700 hover:text-white border border-stone-200 shadow-sm flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95"
             >
               <X className="w-4 h-4" />
@@ -203,7 +205,7 @@ export const LeaderBioModal: React.FC<LeaderBioModalProps> = ({ leader, onClose 
               {leader.responsibilities.length > 0 && (
                 <div className="bg-stone-50/90 border border-stone-200/80 rounded-2xl p-4 sm:p-5 space-y-2.5">
                   <h2 className="text-[11px] uppercase tracking-widest text-sky-900 font-extrabold">
-                    Peran &amp; Fokus Utama di SBF
+                    {isEn ? 'Key Roles & Focus at SBF' : 'Peran & Fokus Utama di SBF'}
                   </h2>
                   <ul className="space-y-2">
                     {leader.responsibilities.map((item, i) => (
@@ -230,7 +232,7 @@ export const LeaderBioModal: React.FC<LeaderBioModalProps> = ({ leader, onClose 
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold transition-colors cursor-pointer active:scale-95"
                 >
-                  Tutup
+                  {isEn ? 'Close' : 'Tutup'}
                 </button>
               </form>
             </div>

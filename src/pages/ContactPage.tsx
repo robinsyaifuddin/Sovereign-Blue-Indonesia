@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { SITE_INFO as FALLBACK_SITE_INFO } from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface FAQItem {
   id: string;
@@ -12,7 +13,7 @@ interface FAQItem {
   answer: string;
 }
 
-const FAQS: FAQItem[] = [
+const FAQS_ID: FAQItem[] = [
   {
     id: "01",
     question: "Bagaimana cara berkolaborasi atau bermitra dengan Sovereign Blue Foundation (SBF)?",
@@ -40,8 +41,38 @@ const FAQS: FAQItem[] = [
   }
 ];
 
+const FAQS_EN: FAQItem[] = [
+  {
+    id: "01",
+    question: "How can we collaborate or partner with Sovereign Blue Foundation (SBF)?",
+    answer: "We welcome partnerships with governments, universities, research institutions, corporations (grants & CSR), and international organizations. You can submit the contact form or send a proposal to partnership@sovereignblue.org."
+  },
+  {
+    id: "02",
+    question: "Where is Sovereign Blue Foundation headquartered?",
+    answer: "Sovereign Blue Foundation is headquartered in Jakarta, Indonesia as its coordination center and AI & Sustainability Research Hub, serving national pilot programs and international partnerships."
+  },
+  {
+    id: "03",
+    question: "What are Sovereign Blue Foundation’s core program pillars?",
+    answer: "SBF focuses on four core pillars: Artificial Intelligence & Digital Innovation, Food Security & Sustainable Agriculture, Green Energy & Climate Solutions, and Conservation, Education & Sustainable Tourism."
+  },
+  {
+    id: "04",
+    question: "How does SBF’s sustainability and funding model work?",
+    answer: "SBF integrates diversified funding (international grants, CSR, academic partnerships, eco-tourism contributions), eco-friendly local products and educational tourism, and social reinvestment into education and conservation."
+  },
+  {
+    id: "05",
+    question: "Are AI literacy or green energy skills training programs available?",
+    answer: "Yes. Through AI Academy and Green Skills, SBF delivers AI literacy, technology ethics, and energy transition training for students, university youth, and emerging talent."
+  }
+];
+
 export const ContactPage: React.FC = () => {
   const { siteInfo } = useAppStoreData();
+  const { isEn } = useLanguage();
+  const FAQS = isEn ? FAQS_EN : FAQS_ID;
   const SITE_INFO = siteInfo || FALLBACK_SITE_INFO;
   const [openFaq, setOpenFaq] = useState<string | null>("01");
   const [sent, setSent] = useState(false);
@@ -58,15 +89,17 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     const waNumber = '628874375325303';
     const lines = [
-      'Halo Tim Sovereign Blue Indonesia, saya ingin mengirimkan pesan:',
+      isEn
+        ? 'Hello Sovereign Blue Indonesia Team, I would like to send a message:'
+        : 'Halo Tim Sovereign Blue Indonesia, saya ingin mengirimkan pesan:',
       '',
-      `*Nama Lengkap:* ${formData.name}`,
-      `*No. HP/WhatsApp:* ${formData.phone}`,
+      `*${isEn ? 'Full Name' : 'Nama Lengkap'}:* ${formData.name}`,
+      `*${isEn ? 'Phone/WhatsApp' : 'No. HP/WhatsApp'}:* ${formData.phone}`,
       formData.email ? `*Email:* ${formData.email}` : '',
-      `*Topik Kebutuhan:* ${formData.topic}`,
-      formData.schedule ? `*Waktu Respons / Jadwal:* ${formData.schedule}` : '',
+      `*${isEn ? 'Topic' : 'Topik Kebutuhan'}:* ${formData.topic}`,
+      formData.schedule ? `*${isEn ? 'Preferred Timing' : 'Waktu Respons / Jadwal'}:* ${formData.schedule}` : '',
       '',
-      '*Pesan / Pertanyaan:*',
+      `*${isEn ? 'Message' : 'Pesan / Pertanyaan'}:*`,
       formData.message
     ].filter(line => line !== '');
 
@@ -89,17 +122,22 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-3">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
-                  Hubungi Kami
+                  {isEn ? 'Contact Us' : 'Hubungi Kami'}
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                Mari Berkolaborasi <br />
-                <span className="font-extrabold text-sky-900">Bersama Sovereign <br />Blue Foundation</span>
+                {isEn ? (
+                  <>Let’s Collaborate <br /><span className="font-extrabold text-sky-900">With Sovereign <br />Blue Foundation</span></>
+                ) : (
+                  <>Mari Berkolaborasi <br /><span className="font-extrabold text-sky-900">Bersama Sovereign <br />Blue Foundation</span></>
+                )}
               </h1>
             </div>
             <div className="lg:col-span-5 pb-1">
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal">
-                Terbuka untuk kolaborasi riset AI, ketahanan pangan, transisi energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan menuju Visi Indonesia Emas 2045.
+                {isEn
+                  ? 'Open for collaboration in AI research, food security, green energy transition, conservation, education, and sustainable tourism toward Golden Indonesia 2045.'
+                  : 'Terbuka untuk kolaborasi riset AI, ketahanan pangan, transisi energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan menuju Visi Indonesia Emas 2045.'}
               </p>
             </div>
           </div>
@@ -129,7 +167,7 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-baseline gap-2">
                   <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-stone-900">
-                    Kontak Resmi
+                    {isEn ? 'Official Contacts' : 'Kontak Resmi'}
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-stone-600 font-light">
@@ -137,7 +175,7 @@ export const ContactPage: React.FC = () => {
                 </p>
               </div>
 
-              {/* Boxed cards with green accent accents */}
+              {/* Boxed cards with blue accents */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-white border border-stone-200/90 shadow-2xs space-y-1.5 hover:border-sky-300 transition-colors">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
@@ -153,7 +191,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="p-4 rounded-xl bg-white border border-stone-200/90 shadow-2xs space-y-1.5 hover:border-sky-300 transition-colors">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
-                    Telepon & WhatsApp
+                    {isEn ? 'Phone & WhatsApp' : 'Telepon & WhatsApp'}
                   </span>
                   <a 
                     href="https://wa.me/628874375325303" 
@@ -167,20 +205,20 @@ export const ContactPage: React.FC = () => {
 
                 <div className="p-4 rounded-xl bg-white border border-stone-200/90 shadow-2xs space-y-1.5 sm:col-span-2 hover:border-sky-300 transition-colors">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
-                    Kedudukan &amp; Sekretariat
+                    {isEn ? 'Headquarters & Secretariat' : 'Kedudukan & Sekretariat'}
                   </span>
                   <p className="text-xs text-stone-700 leading-relaxed">
-                    {SITE_INFO.address.full}
+                    {isEn ? 'Central Secretariat of Sovereign Blue Foundation (SBF), Jakarta, Indonesia' : SITE_INFO.address.full}
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-stone-200/90 shadow-2xs space-y-1.5 sm:col-span-2 hover:border-sky-300 transition-colors">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
-                    Jam Pelayanan
+                    {isEn ? 'Office Hours' : 'Jam Pelayanan'}
                   </span>
                   <p className="text-xs text-stone-700 flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-                    <span>{SITE_INFO.contacts.operationalHours}</span>
+                    <span>{isEn ? 'Monday – Friday: 09:00 – 17:00 WIB (GMT+7)' : SITE_INFO.contacts.operationalHours}</span>
                   </p>
                 </div>
               </div>
@@ -203,7 +241,7 @@ export const ContactPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-700 hover:text-sky-800 hover:border-sky-300 transition-colors shadow-2xs"
                 >
-                  <span>Buka di Google Maps</span>
+                  <span>{isEn ? 'Open in Google Maps' : 'Buka di Google Maps'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-sky-700" />
                 </a>
               </div>
@@ -218,17 +256,21 @@ export const ContactPage: React.FC = () => {
                       <Check className="w-6 h-6 stroke-[2.5]" />
                     </div>
                     <h3 className="text-xl font-semibold text-stone-900">
-                      Pesan Berhasil Terkirim
+                      {isEn ? 'Message Sent Successfully' : 'Pesan Berhasil Terkirim'}
                     </h3>
                     <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-                      Terima kasih, <strong>{formData.name}</strong>. Tim sekretariat Sovereign Blue akan segera meninjau pesan Anda dan merespons via WhatsApp atau telepon dalam kurun waktu 1x24 jam.
+                      {isEn ? (
+                        <>Thank you, <strong>{formData.name}</strong>. Our secretariat team will review your message and respond via WhatsApp or phone within 24 hours.</>
+                      ) : (
+                        <>Terima kasih, <strong>{formData.name}</strong>. Tim sekretariat Sovereign Blue akan segera meninjau pesan Anda dan merespons via WhatsApp atau telepon dalam kurun waktu 1x24 jam.</>
+                      )}
                     </p>
                     <button
                       type="button"
                       onClick={() => setSent(false)}
                       className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-800 hover:text-sky-950 underline underline-offset-4"
                     >
-                      Kirim pesan lain
+                      {isEn ? 'Send another message' : 'Kirim pesan lain'}
                     </button>
                   </div>
                 ) : (
@@ -238,12 +280,12 @@ export const ContactPage: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
                         <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700 block">
-                          Nama Lengkap *
+                          {isEn ? 'Full Name *' : 'Nama Lengkap *'}
                         </label>
                         <input 
                           type="text"
                           required
-                          placeholder="Contoh: Fulan bin Fulan"
+                          placeholder={isEn ? 'e.g. Jane Doe' : 'Contoh: Budi Santoso'}
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all"
@@ -256,7 +298,7 @@ export const ContactPage: React.FC = () => {
                         </label>
                         <input 
                           type="email"
-                          placeholder="nama@email.com (opsional)"
+                          placeholder={isEn ? 'name@email.com (optional)' : 'nama@email.com (opsional)'}
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all"
@@ -268,12 +310,12 @@ export const ContactPage: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
                         <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700 block">
-                          No. WhatsApp / HP *
+                          {isEn ? 'WhatsApp / Phone Number *' : 'No. WhatsApp / HP *'}
                         </label>
                         <input 
                           type="tel"
                           required
-                          placeholder="08xxxxxxxxxx"
+                          placeholder={isEn ? '+62 8xxxxxxxxxx' : '08xxxxxxxxxx'}
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all"
@@ -282,20 +324,20 @@ export const ContactPage: React.FC = () => {
 
                       <div className="space-y-1.5">
                         <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700 block">
-                          Topik Kebutuhan
+                          {isEn ? 'Inquiry Topic' : 'Topik Kebutuhan'}
                         </label>
                         <select
                           value={formData.topic}
                           onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all cursor-pointer"
                         >
-                          <option value="Kemitraan & Kolaborasi Program">Kemitraan &amp; Kolaborasi Program</option>
-                          <option value="Riset AI & AI Academy">Riset AI &amp; AI Academy</option>
-                          <option value="Ketahanan Pangan & Smart Farming">Ketahanan Pangan &amp; Smart Farming</option>
-                          <option value="Transisi Energi Hijau & Green Skills">Transisi Energi Hijau &amp; Green Skills</option>
-                          <option value="Konservasi, Adopsi Mangrove & Pariwisata">Konservasi, Adopsi Mangrove &amp; Pariwisata</option>
-                          <option value="Hibah, CSR & Kemitraan Akademik">Hibah, CSR &amp; Kemitraan Akademik</option>
-                          <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                          <option value="Kemitraan & Kolaborasi Program">{isEn ? 'Partnerships & Program Collaboration' : 'Kemitraan & Kolaborasi Program'}</option>
+                          <option value="Riset AI & AI Academy">{isEn ? 'AI Research & AI Academy' : 'Riset AI & AI Academy'}</option>
+                          <option value="Ketahanan Pangan & Smart Farming">{isEn ? 'Food Security & Smart Farming' : 'Ketahanan Pangan & Smart Farming'}</option>
+                          <option value="Transisi Energi Hijau & Green Skills">{isEn ? 'Green Energy Transition & Green Skills' : 'Transisi Energi Hijau & Green Skills'}</option>
+                          <option value="Konservasi, Adopsi Mangrove & Pariwisata">{isEn ? 'Conservation, Mangrove Adoption & Tourism' : 'Konservasi, Adopsi Mangrove & Pariwisata'}</option>
+                          <option value="Hibah, CSR & Kemitraan Akademik">{isEn ? 'Grants, CSR & Academic Partnerships' : 'Hibah, CSR & Kemitraan Akademik'}</option>
+                          <option value="Pertanyaan Umum">{isEn ? 'General Inquiry' : 'Pertanyaan Umum'}</option>
                         </select>
                       </div>
                     </div>
@@ -303,11 +345,11 @@ export const ContactPage: React.FC = () => {
                     {/* Row 3: Rencana Kunjungan / Timeline */}
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700 block">
-                        Waktu Respons / Jadwal Kunjungan yang Diharapkan
+                        {isEn ? 'Preferred Response Time / Schedule' : 'Waktu Respons / Jadwal Kunjungan yang Diharapkan'}
                       </label>
                       <input 
                         type="text"
-                        placeholder="Contoh: Akhir pekan ini / Bulan depan / Segera"
+                        placeholder={isEn ? 'e.g. This week / Next month / As soon as possible' : 'Contoh: Akhir pekan ini / Bulan depan / Segera'}
                         value={formData.schedule}
                         onChange={(e) => setFormData({ ...formData, schedule: e.target.value })}
                         className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all"
@@ -317,25 +359,25 @@ export const ContactPage: React.FC = () => {
                     {/* Row 4: Pesan / Keterangan */}
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700 block">
-                        Tuliskan Pesan / Pertanyaan *
+                        {isEn ? 'Write Your Message / Question *' : 'Tuliskan Pesan / Pertanyaan *'}
                       </label>
                       <textarea 
                         required
                         rows={4}
-                        placeholder="Jelaskan secara singkat kebutuhan atau pertanyaan Anda..."
+                        placeholder={isEn ? 'Briefly describe your inquiry or collaboration idea...' : 'Jelaskan secara singkat kebutuhan atau pertanyaan Anda...'}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 bg-stone-50 border border-stone-200 rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-sky-600 focus:bg-white focus:ring-2 focus:ring-sky-600/10 transition-all resize-none"
                       />
                     </div>
 
-                    {/* Submit Button: Aurora Green Pill Button sesuai tema web */}
+                    {/* Submit Button */}
                     <div className="pt-2 flex justify-end">
                       <button
                         type="submit"
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-aurora-btn text-white font-bold text-xs uppercase tracking-wider px-7 py-3 rounded-full shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                       >
-                        <span>Kirim Pesan</span>
+                        <span>{isEn ? 'Send Message' : 'Kirim Pesan'}</span>
                         <Send className="w-3.5 h-3.5 text-white/90" />
                       </button>
                     </div>
@@ -362,7 +404,9 @@ export const ContactPage: React.FC = () => {
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-stone-600 font-light max-w-xs">
-                Pertanyaan yang paling sering diajukan seputar kemitraan program, donasi, dan inisiatif kemaritiman.
+                {isEn
+                  ? 'Frequently asked questions about program partnerships, funding, and sustainability initiatives.'
+                  : 'Pertanyaan yang paling sering diajukan seputar kemitraan program, donasi, dan inisiatif kemaritiman.'}
               </p>
             </div>
 
@@ -409,10 +453,10 @@ export const ContactPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
             <div>
               <span className="text-[11px] tracking-widest uppercase text-stone-700 block mb-1">
-                Lokasi
+                {isEn ? 'Location' : 'Lokasi'}
               </span>
               <h3 className="text-2xl font-light text-stone-900">
-                Peta Lokasi Sovereign Blue Foundation
+                {isEn ? 'Sovereign Blue Foundation Location Map' : 'Peta Lokasi Sovereign Blue Foundation'}
               </h3>
             </div>
             <a

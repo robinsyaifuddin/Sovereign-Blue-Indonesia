@@ -6,22 +6,36 @@ import {
 } from 'lucide-react';
 import {
   SITE_INFO as FALLBACK_SITE_INFO,
-  PROBLEM_POINTS,
-  STRATEGIC_SOLUTIONS,
-  VISION_MISSION,
-  STRATEGIC_APPROACHES
+  PROBLEM_POINTS as PROBLEM_POINTS_ID,
+  STRATEGIC_SOLUTIONS as STRATEGIC_SOLUTIONS_ID,
+  VISION_MISSION as VISION_MISSION_ID,
+  STRATEGIC_APPROACHES as STRATEGIC_APPROACHES_ID
 } from '../data/siteData';
+import {
+  PROBLEM_POINTS_EN,
+  STRATEGIC_SOLUTIONS_EN,
+  VISION_MISSION_EN,
+  STRATEGIC_APPROACHES_EN
+} from '../data/translations';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 import { LeaderBioModal, type LeaderProfile } from '../components/LeaderBioModal';
 import {
-  DEWAN_PEMBINA_PROFILES,
-  DEWAN_PENGAWAS_PROFILE,
+  getDewanPembinaProfiles,
+  getDewanPengawasProfile,
   resolvePengurusBio
 } from '../data/leaderBios';
 
 export const AboutPage: React.FC = () => {
   const { siteInfo: STORE_SITE_INFO } = useAppStoreData();
+  const { lang, isEn } = useLanguage();
   const SITE_INFO = STORE_SITE_INFO || FALLBACK_SITE_INFO;
+  const PROBLEM_POINTS = isEn ? PROBLEM_POINTS_EN : PROBLEM_POINTS_ID;
+  const STRATEGIC_SOLUTIONS = isEn ? STRATEGIC_SOLUTIONS_EN : STRATEGIC_SOLUTIONS_ID;
+  const VISION_MISSION = isEn ? VISION_MISSION_EN : VISION_MISSION_ID;
+  const STRATEGIC_APPROACHES = isEn ? STRATEGIC_APPROACHES_EN : STRATEGIC_APPROACHES_ID;
+  const DEWAN_PEMBINA_PROFILES = getDewanPembinaProfiles(lang);
+  const DEWAN_PENGAWAS_PROFILE = getDewanPengawasProfile(lang);
   const pengurusSliderRef = useRef<HTMLDivElement>(null);
   const [activeMisi, setActiveMisi] = useState(0);
   const [activeSolusi, setActiveSolusi] = useState(0);
@@ -68,14 +82,16 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-5 max-w-2xl">
                 <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
-                  Profil Yayasan &bull; Jakarta, Indonesia
+                  {isEn ? 'Foundation Profile • Jakarta, Indonesia' : 'Profil Yayasan • Jakarta, Indonesia'}
                 </span>
                 <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 leading-[1.12] sm:leading-[1.08]">
                   Advancing Intelligence, Resilience &amp; Sustainability.
                 </h1>
                 
                 <p className="text-xs sm:text-lg text-stone-600 leading-relaxed font-normal">
-                  Sovereign Blue Foundation (SBF) adalah yayasan nirlaba yang berkedudukan di Jakarta, Indonesia, dirancang untuk mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan melalui riset, inovasi, pendidikan, serta kolaborasi lintas sektor.
+                  {isEn
+                    ? 'Sovereign Blue Foundation (SBF) is a nonprofit foundation based in Jakarta, Indonesia, dedicated to accelerating science, technology, and sustainable development through research, innovation, education, and cross-sector collaboration.'
+                    : 'Sovereign Blue Foundation (SBF) adalah yayasan nirlaba yang berkedudukan di Jakarta, Indonesia, dirancang untuk mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan melalui riset, inovasi, pendidikan, serta kolaborasi lintas sektor.'}
                 </p>
               </div>
             </div>
@@ -140,7 +156,9 @@ export const AboutPage: React.FC = () => {
                 {/* Teks Memanjang ke Samping di Bawah Grid Foto */}
                 <div className="pt-2.5 border-t border-stone-200/80 mt-1">
                   <p className="text-[11px] sm:text-xs uppercase font-bold tracking-wider text-stone-700 leading-snug">
-                    Menghubungkan Pariwisata, Pendidikan, dan Lingkungan untuk Masa Depan Indonesia yang Berkelanjutan.
+                    {isEn
+                      ? 'Connecting Tourism, Education, and the Environment for a Sustainable Indonesian Future.'
+                      : 'Menghubungkan Pariwisata, Pendidikan, dan Lingkungan untuk Masa Depan Indonesia yang Berkelanjutan.'}
                   </p>
                 </div>
 
@@ -165,7 +183,11 @@ export const AboutPage: React.FC = () => {
               Our Purpose and Mandate
             </h2>
             <p className="text-sm sm:text-base text-white/90 leading-relaxed mt-3">
-              Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).
+              {isEn ? (
+                <>With more than 17,000 islands and approximately 1.89 million km² of land connecting the Indian and Pacific Oceans, Indonesia holds a strategic opportunity to serve as a <em>global living laboratory</em> for innovation.</>
+              ) : (
+                <>Dengan lebih dari 17.000 pulau dan luas daratan sekitar 1,89 juta km² yang menghubungkan Samudra Hindia dan Samudra Pasifik, Indonesia memiliki peluang strategis menjadi laboratorium inovasi berskala global (<em>global living laboratory</em>).</>
+              )}
             </p>
           </div>
 
@@ -178,10 +200,14 @@ export const AboutPage: React.FC = () => {
                 Our Purpose
               </span>
               <h3 className="text-lg sm:text-xl font-extrabold text-[#03203c] leading-snug">
-                Menjadikan Indonesia Global Living Laboratory
+                {isEn
+                  ? 'Making Indonesia a Global Living Laboratory'
+                  : 'Menjadikan Indonesia Global Living Laboratory'}
               </h3>
               <p className="text-sm text-[#07325b]/85 leading-relaxed">
-                Mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan berbasis riset dari Indonesia untuk dunia — mendorong terwujudnya masyarakat yang inklusif, tangguh, dan berdaya saing global menuju Indonesia Emas 2045.
+                {isEn
+                  ? 'Accelerating science, technology, and research-driven sustainable development from Indonesia for the world—fostering an inclusive, resilient, and globally competitive society toward Golden Indonesia 2045.'
+                  : 'Mempercepat kemajuan ilmu pengetahuan, teknologi, dan pembangunan berkelanjutan berbasis riset dari Indonesia untuk dunia — mendorong terwujudnya masyarakat yang inklusif, tangguh, dan berdaya saing global menuju Indonesia Emas 2045.'}
               </p>
             </div>
 
@@ -192,10 +218,14 @@ export const AboutPage: React.FC = () => {
                 Our Mandate
               </span>
               <h3 className="text-lg sm:text-xl font-extrabold text-[#03203c] leading-snug">
-                Penghubung Kolaborasi Lintas Sektor
+                {isEn
+                  ? 'Connecting Cross-Sector Collaboration'
+                  : 'Penghubung Kolaborasi Lintas Sektor'}
               </h3>
               <p className="text-sm text-[#07325b]/85 leading-relaxed">
-                Menjadi penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti, terukur, dan dapat direplikasi di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.
+                {isEn
+                  ? 'Bridging government, universities, research institutions, industry, international organizations, and communities to deliver evidence-based, measurable, and replicable solutions in AI, food security, green energy, conservation, education, and sustainable tourism.'
+                  : 'Menjadi penghubung antara pemerintah, perguruan tinggi, lembaga penelitian, dunia usaha, organisasi internasional, dan masyarakat dalam menghadirkan solusi berbasis bukti, terukur, dan dapat direplikasi di bidang kecerdasan buatan (AI), ketahanan pangan, energi hijau, konservasi, pendidikan, dan pariwisata berkelanjutan.'}
               </p>
             </div>
           </div>
@@ -203,7 +233,9 @@ export const AboutPage: React.FC = () => {
           {/* Footer Statement */}
           <div className="pt-2 border-t border-white/15">
             <p className="text-xs sm:text-sm font-semibold text-sky-100 tracking-wide">
-              Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.
+              {isEn
+                ? 'Toward an Inclusive, Resilient, and Globally Competitive Society — Golden Indonesia 2045.'
+                : 'Menuju Masyarakat Inklusif, Tangguh, dan Berdaya Saing Global — Indonesia Emas 2045.'}
             </p>
           </div>
 
@@ -220,10 +252,16 @@ export const AboutPage: React.FC = () => {
             {/* Sisi Kiri Atas: Headline Besar */}
             <div className="lg:col-span-5 space-y-4">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.1]">
-                Visi 2045 &amp;<br className="hidden sm:inline" /> 7 Misi Strategis
+                {isEn ? (
+                  <>Vision 2045 &amp;<br className="hidden sm:inline" /> 7 Strategic Missions</>
+                ) : (
+                  <>Visi 2045 &amp;<br className="hidden sm:inline" /> 7 Misi Strategis</>
+                )}
               </h2>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-md pt-1">
-                Arah gerak Sovereign Blue Foundation (SBF) untuk menghadirkan inovasi berbasis riset, teknologi, dan kolaborasi lintas sektor dari Indonesia ke dunia.
+                {isEn
+                  ? 'The strategic direction of Sovereign Blue Foundation (SBF) to deliver research-based innovation, technology, and cross-sector collaboration from Indonesia to the world.'
+                  : 'Arah gerak Sovereign Blue Foundation (SBF) untuk menghadirkan inovasi berbasis riset, teknologi, dan kolaborasi lintas sektor dari Indonesia ke dunia.'}
               </p>
             </div>
 
@@ -231,7 +269,7 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 bg-gradient-to-br from-[#03203c] via-[#07325b] to-[#01aafd] text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-lg relative overflow-hidden space-y-4">
               <div className="border-b border-white/20 pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-sky-200 font-semibold">
-                  Visi 2045 Sovereign Blue Foundation
+                  {isEn ? 'Vision 2045 — Sovereign Blue Foundation' : 'Visi 2045 Sovereign Blue Foundation'}
                 </span>
               </div>
 
@@ -247,12 +285,12 @@ export const AboutPage: React.FC = () => {
             <div className="border-b border-stone-200 pb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
-                  Tujuh Misi Strategis Yayasan
+                  {isEn ? 'Seven Strategic Missions' : 'Tujuh Misi Strategis Yayasan'}
                 </span>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs text-stone-600">
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
-                Klik kartu untuk membuka detail misi
+                {isEn ? 'Click a card to view mission details' : 'Klik kartu untuk membuka detail misi'}
               </span>
             </div>
 
@@ -419,7 +457,7 @@ export const AboutPage: React.FC = () => {
               {/* Pendekatan Strategis */}
               <div className="space-y-3">
                 <h3 className="text-sm uppercase tracking-widest text-sky-900 font-extrabold">
-                  Pendekatan Strategis The SBF
+                  {isEn ? 'The SBF Strategic Approaches' : 'Pendekatan Strategis The SBF'}
                 </h3>
                 <div className="relative w-full overflow-hidden bg-transparent [mask-image:linear-gradient(to_right,transparent,white_6%,white_94%,transparent)]">
                   <div className="flex w-max animate-marquee-rtl items-start py-2">
@@ -438,10 +476,10 @@ export const AboutPage: React.FC = () => {
 
               <div>
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
-                  Solusi Kami
+                  {isEn ? 'Our Solutions' : 'Solusi Kami'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-                  The SBF Hadir Untuk:
+                  {isEn ? 'The SBF Exists To:' : 'The SBF Hadir Untuk:'}
                 </h2>
               </div>
 
@@ -608,11 +646,11 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-2">
               <div className="inline-flex items-center gap-3">
                 <span className="text-xs uppercase tracking-widest text-sky-800 font-bold block">
-                  Struktur The SBF
+                  {isEn ? 'The SBF Structure' : 'Struktur The SBF'}
                 </span>
               </div>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 tracking-tight leading-[1.12]">
-                Dewan &amp; Pengelola Yayasan
+                {isEn ? 'Boards & Executive Leadership' : 'Dewan & Pengelola Yayasan'}
               </h2>
             </div>
 
@@ -622,7 +660,7 @@ export const AboutPage: React.FC = () => {
                   Sovereign Blue Foundation &rsaquo;
                 </span>
                 <a href={`https://wa.me/${SITE_INFO.contacts.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
-                  Hubungi Sekretariat &rsaquo;
+                  {isEn ? 'Contact Secretariat' : 'Hubungi Sekretariat'} &rsaquo;
                 </a>
               </div>
             </div>
@@ -634,11 +672,11 @@ export const AboutPage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="h-2.5 w-2.5 rounded-full bg-sky-700 shrink-0"></div>
                 <h3 className="text-xs sm:text-sm uppercase tracking-widest text-sky-900 font-extrabold">
-                  Dewan Pembina
+                  {isEn ? 'Board of Trustees' : 'Dewan Pembina'}
                 </h3>
               </div>
               <span className="text-[10px] sm:text-xs font-semibold text-stone-600 uppercase tracking-wider text-right">
-                Ketua &amp; Anggota Dewan Pembina
+                {isEn ? 'Chair & Members of the Board' : 'Ketua & Anggota Dewan Pembina'}
               </span>
             </div>
 
@@ -678,7 +716,7 @@ export const AboutPage: React.FC = () => {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-stone-100 w-full flex items-center justify-between text-[11px] font-semibold text-sky-800">
-                    <span>Lihat Biografi</span>
+                    <span>{isEn ? 'View Biography' : 'Lihat Biografi'}</span>
                     <span className="w-6 h-6 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
                       <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
                     </span>
@@ -694,11 +732,11 @@ export const AboutPage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="h-2.5 w-2.5 rounded-full bg-sky-700 shrink-0"></div>
                 <h3 className="text-xs sm:text-sm uppercase tracking-widest text-sky-900 font-extrabold">
-                  Dewan Pengawas
+                  {isEn ? 'Supervisory Board' : 'Dewan Pengawas'}
                 </h3>
               </div>
               <span className="text-[10px] sm:text-xs font-semibold text-stone-600 uppercase tracking-wider text-right">
-                Pengawasan &amp; Tata Kelola
+                {isEn ? 'Oversight & Governance' : 'Pengawasan & Tata Kelola'}
               </span>
             </div>
 
@@ -736,7 +774,7 @@ export const AboutPage: React.FC = () => {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-stone-100 w-full flex items-center justify-between text-[11px] font-semibold text-sky-800">
-                  <span>Lihat Biografi</span>
+                  <span>{isEn ? 'View Biography' : 'Lihat Biografi'}</span>
                   <span className="w-6 h-6 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
                     <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
                   </span>
@@ -751,19 +789,21 @@ export const AboutPage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <div className="h-2.5 w-2.5 rounded-full bg-sky-700"></div>
                 <h3 className="text-sm uppercase tracking-widest text-sky-900 font-extrabold">
-                  Pengurus / Dewan Eksekutif
+                  {isEn ? 'Executive Board' : 'Pengurus / Dewan Eksekutif'}
                 </h3>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-semibold text-stone-700">
-                  Total {SITE_INFO.leadership.pengurus.length} Direktur &amp; Pengurus
+                  {isEn
+                    ? `Total ${SITE_INFO.leadership.pengurus.length} Directors & Officers`
+                    : `Total ${SITE_INFO.leadership.pengurus.length} Direktur & Pengurus`}
                 </span>
                 {/* Navigasi Panah Mobile */}
                 <div className="flex xl:hidden items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => scrollPengurus('left')}
-                    aria-label="Geser ke kiri"
+                    aria-label={isEn ? 'Scroll left' : 'Geser ke kiri'}
                     className="w-8 h-8 rounded-full bg-white border border-stone-300 text-stone-700 flex items-center justify-center hover:bg-stone-50 active:scale-95 shadow-2xs transition-all"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -771,7 +811,7 @@ export const AboutPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => scrollPengurus('right')}
-                    aria-label="Geser ke kanan"
+                    aria-label={isEn ? 'Scroll right' : 'Geser ke kanan'}
                     className="w-8 h-8 rounded-full bg-white border border-stone-300 text-stone-700 flex items-center justify-center hover:bg-stone-50 active:scale-95 shadow-2xs transition-all"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -808,6 +848,7 @@ export const AboutPage: React.FC = () => {
                   : (matchedKey ? photoMap[matchedKey] : '');
                 
                 const hasRealPhoto = Boolean(resolvedPhoto);
+                const localizedProfile = resolvePengurusBio(item, resolvedPhoto, lang);
                 const initials = item.name
                   .split(' ')
                   .map((w: string) => w[0])
@@ -819,7 +860,7 @@ export const AboutPage: React.FC = () => {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setSelectedLeader(resolvePengurusBio(item, resolvedPhoto))}
+                    onClick={() => setSelectedLeader(localizedProfile)}
                     className="w-[190px] sm:w-[210px] xl:w-auto shrink-0 xl:shrink text-left group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 transition-all duration-300 p-3 flex flex-col justify-between snap-start cursor-pointer active:scale-[0.99]"
                   >
                     <div className="space-y-2.5 w-full">
@@ -850,8 +891,8 @@ export const AboutPage: React.FC = () => {
 
                       {/* Konten Jabatan & Nama Ringkas */}
                       <div className="space-y-1">
-                        <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold block leading-tight line-clamp-1" title={item.role}>
-                          {item.role}
+                        <span className="text-[10px] uppercase tracking-wider text-sky-800 font-bold block leading-tight line-clamp-1" title={localizedProfile.role}>
+                          {localizedProfile.role}
                         </span>
                         <h4 className="text-xs sm:text-[13px] font-extrabold text-slate-900 group-hover:text-sky-900 transition-colors tracking-tight leading-snug line-clamp-2" title={item.name}>
                           {item.name}
@@ -861,7 +902,7 @@ export const AboutPage: React.FC = () => {
 
                     {/* Footer Card Kompak */}
                     <div className="mt-3 pt-2.5 border-t border-stone-100 w-full flex items-center justify-between text-[10px] font-semibold text-sky-800">
-                      <span>Lihat Biografi</span>
+                      <span>{isEn ? 'View Biography' : 'Lihat Biografi'}</span>
                       <div className="shrink-0 w-5 h-5 rounded-full bg-stone-50 border border-stone-200 text-slate-700 flex items-center justify-center font-bold shadow-2xs group-hover:bg-sky-800 group-hover:text-white group-hover:border-sky-800 transition-all duration-300">
                         <ArrowRight className="w-3 h-3 -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
                       </div>

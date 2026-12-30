@@ -3,11 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { X, ZoomIn, ChevronRight, ChevronLeft, Image as ImageIcon } from 'lucide-react';
 import { GalleryItem } from '../data/siteData';
 import { useAppStoreData } from '../hooks/useAppStoreData';
+import { useLanguage } from '../context/LanguageContext';
 import { getImageUrl } from '../utils/imageHelper';
 
 export const GalleryPage: React.FC = () => {
   const location = useLocation();
   const { gallery } = useAppStoreData();
+  const { isEn } = useLanguage();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const ITEMS_PER_PAGE = 4; // Menampilkan 4 frame gambar di daftar bawahnya
 
@@ -121,16 +123,18 @@ export const GalleryPage: React.FC = () => {
         <header className="mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="text-xs font-bold uppercase tracking-widest text-sky-800 block">
-              Kisah & Cerita Kami
+              {isEn ? 'Our Stories & Moments' : 'Kisah & Cerita Kami'}
             </span>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 leading-[1.08]">
-              Galeri Foto
+              {isEn ? 'Photo Gallery' : 'Galeri Foto'}
             </h1>
             <p className="text-xs sm:text-sm text-stone-500 max-w-xs sm:text-right leading-relaxed font-normal">
-              Dokumentasi visual aksi nyata dan inisiatif pergerakan maritim Sovereign Blue Foundation.
+              {isEn
+                ? 'Visual documentation of real action and sustainability initiatives by Sovereign Blue Foundation.'
+                : 'Dokumentasi visual aksi nyata dan inisiatif pergerakan maritim Sovereign Blue Foundation.'}
             </p>
           </div>
         </header>
@@ -139,7 +143,7 @@ export const GalleryPage: React.FC = () => {
         <div className="space-y-3 sm:space-y-4 mb-14">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-900/80">
-              Dokumentasi Pilihan Utama (5 Frame)
+              {isEn ? 'Featured Documentation (5 Frames)' : 'Dokumentasi Pilihan Utama (5 Frame)'}
             </span>
           </div>
 

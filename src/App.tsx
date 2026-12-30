@@ -13,6 +13,7 @@ import { NewsDetailPage } from './pages/NewsDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AppStoreProvider } from './context/AppStoreContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 const AppLayout: React.FC = () => {
   const location = useLocation();
@@ -52,13 +53,15 @@ const AppLayout: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AppStoreProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <SeoHead />
-        <AppLayout />
-      </BrowserRouter>
-    </AppStoreProvider>
+    <LanguageProvider>
+      <AppStoreProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <SeoHead />
+          <AppLayout />
+        </BrowserRouter>
+      </AppStoreProvider>
+    </LanguageProvider>
   );
 };
 
