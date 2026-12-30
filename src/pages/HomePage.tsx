@@ -258,7 +258,7 @@ export const HomePage: React.FC = () => {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(95deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.96) 40%, rgba(240, 249, 255, 0.72) 70%, rgba(224, 242, 254, 0.28) 100%)'
+                background: 'linear-gradient(95deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.94) 38%, rgba(240, 249, 255, 0.58) 68%, rgba(224, 242, 254, 0.14) 100%)'
               }}
             />
             {/* Gradasi atas halus agar navbar menyatu bersih di atas hero putih */}
@@ -290,14 +290,6 @@ export const HomePage: React.FC = () => {
                     : 'opacity-0 translate-y-3 absolute inset-0 pointer-events-none'
                 }`}
               >
-                {/* Badge Eyebrow Biru Clean */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50/95 border border-sky-200/80 text-sky-800 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />
-                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                    {slide.badge}
-                  </span>
-                </div>
-
                 {/* Heading Modern Biru Tua Sovereign Blue */}
                 <h1 className="text-[32px] sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-extrabold tracking-tight text-[#03203c] leading-[1.09] max-w-3xl">
                   {slide.title}
